@@ -8,6 +8,10 @@ interface TopicListProps {
 }
 
 export function TopicList({ topics, onToggle, onRemove }: TopicListProps) {
+  if (topics.length === 0) {
+    return <p className="topic-list-empty">No topics yet... the dead have nothing to say.</p>;
+  }
+
   return (
     <ul className="topic-list">
       {topics.map((topic) => (

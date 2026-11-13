@@ -1,0 +1,288 @@
+/* ==========================================================================
+   Wisp mascot: layer, dock, wander, bob, spin, speech bubble, reduced motion
+   Every moving part animates `transform` only (no layout work).
+   ========================================================================== */
+
+/* --- Layer: covers the viewport but never eats clicks (2.4, 2.5) --------- */
+.wisp-layer {
+  --wisp-start-x: 4vw;
+  --wisp-start-y: 55vh;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  /* above content (1), below the storage error banner (100) */
+  pointer-events: none;
+  overflow: hidden;
+  /* dock offsets can never cause horizontal scroll */
+}
+
+/* --- Body: the only clickable part, at least a 44px touch target ---------- */
+.wisp-body {
+  pointer-events: auto;
+  display: block;
+  width: 64px;
+  height: 72px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  filter: drop-shadow(0 0 10px rgba(200, 170, 255, 0.55));
+}
+
+.wisp-body:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.wisp-body svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* --- Dock: holds Wisp's resting point; moves between start and home ------- */
+.wisp-dock {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(var(--wisp-start-x), var(--wisp-start-y));
+  transition: transform 1.2s ease-in-out;
+}
+
+/* Docked: rest centered near the header (greeting). */
+.wisp-layer--docked .wisp-dock {
+  transform: translate(calc(50vw - 32px), var(--space-4));
+}
+
+/* --- Wander: offsets are relative to the dock, so 0% = no offset ---------- */
+.wisp-wander {
+  animation: wisp-wander 45s ease-in-out infinite;
+}
+
+.wisp-layer--docked .wisp-wander {
+  animation: none;
+}
+
+/* Speaking: freeze in place so the bubble tail keeps pointing at Wisp. */
+.wisp-layer--speaking .wisp-wander {
+  animation-play-state: paused;
+}
+
+/* Tilt follows the direction of the current leg: positive when moving right,
+   negative when moving left. Tilt is held through each leg and flips quickly
+   at the turning points. All waypoints stay inside the viewport. */
+@keyframes wisp-wander {
+  0% {
+    transform: translate(0, 0) rotate(6deg);
+  }
+
+  22% {
+    transform: translate(calc(70vw - 80px), -30vh) rotate(6deg);
+  }
+
+  25% {
+    transform: translate(calc(75vw - 80px), -30vh) rotate(-6deg);
+  }
+
+  47% {
+    transform: translate(40vw, 12vh) rotate(-6deg);
+  }
+
+  50% {
+    transform: translate(40vw, 12vh) rotate(-6deg);
+  }
+
+  72% {
+    transform: translate(-2vw, -35vh) rotate(-6deg);
+  }
+
+  75% {
+    transform: translate(-2vw, -35vh) rotate(6deg);
+  }
+
+  100% {
+    transform: translate(0, 0) rotate(6deg);
+  }
+}
+
+/* --- Bob and spin (on the keyed wrapper) ---------------------------------- */
+.wisp-spin {
+  animation: wisp-bob 3s ease-in-out infinite alternate;
+}
+
+/* Keyed remount replays this each time spinId changes. */
+.wisp-spin.is-spinning {
+  animation: wisp-spin-once 0.7s ease-in-out;
+}
+
+@keyframes wisp-bob {
+  from {
+    transform: translateY(-6px);
+  }
+
+  to {
+    transform: translateY(6px);
+  }
+}
+
+@keyframes wisp-spin-once {
+  from {
+    transform: rotate(0deg) scale(1);
+  }
+
+  50% {
+    transform: rotate(180deg) scale(1.15);
+  }
+
+  to {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+/* --- Speech bubble: fixed, placed by JS; dark text on light (>= 4.5:1) ---- */
+.wisp-bubble {
+  position: fixed;
+  box-sizing: border-box;
+  max-width: min(260px, calc(100vw - 16px));
+  /* stays on screen at 360px */
+  padding: var(--space-2) var(--space-3);
+  background: #f1e9ff;
+  color: #1a0d2e;
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  box-shadow: 0 0 14px rgba(160, 120, 255, 0.55), var(--shadow-surface);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  /* visibility delays its flip on hide so the fade-out stays visible */
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+  overflow-wrap: anywhere;
+}
+
+.wisp-bubble[data-visible='true'] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s ease, visibility 0s;
+}
+
+/* Tail: triangle pointing at Wisp, x set by --tail-x from placeBubble. */
+.wisp-bubble::after {
+  content: '';
+  position: absolute;
+  left: var(--tail-x, 50%);
+  width: 0;
+  height: 0;
+  margin-left: -8px;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+}
+
+/* Bubble above Wisp: tail on the bottom edge pointing down. */
+.wisp-bubble[data-side='above']::after {
+  top: 100%;
+  border-top: 10px solid #f1e9ff;
+}
+
+/* Bubble below Wisp: tail on the top edge pointing up. */
+.wisp-bubble[data-side='below']::after {
+  bottom: 100%;
+  border-bottom: 10px solid #f1e9ff;
+}
+
+/* --- Reduced motion: Wisp sits still in the bottom-right corner (7.1) ----- */
+@media (prefers-reduced-motion: reduce) {
+
+  .wisp-layer .wisp-dock,
+  .wisp-layer--docked .wisp-dock {
+    transform: translate(calc(100vw - 80px), calc(100vh - 96px));
+    transition: none;
+  }
+
+  .wisp-wander,
+  .wisp-spin,
+  .wisp-spin.is-spinning,
+  .wisp-bubble {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   Background wisps: faint white shapes drifting slowly behind content
+   Transform animation only; pointer-events none (11.1 to 11.3)
+   ========================================================================== */
+.bg-wisp {
+  position: absolute;
+  pointer-events: none;
+  animation: bg-wisp-drift 90s linear infinite alternate;
+}
+
+@keyframes bg-wisp-drift {
+  from {
+    transform: translate(0, 0);
+  }
+
+  to {
+    transform: translate(14vw, -10vh);
+  }
+}
+
+/* Reduced motion: no background drift (7.3) */
+@media (prefers-reduced-motion: reduce) {
+  .bg-wisp {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   Intro animation: title fades in, then cards rise one by one (13.1 to 13.3)
+   Card delay mirrors introDelayMs: 800ms + min(index, 9) * 150ms.
+   Worst case ends at 2650ms, inside the 3s budget.
+   ========================================================================== */
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.app-header {
+  animation: intro-fade 800ms ease-out backwards;
+}
+
+.graveyard--intro .graveyard-slot {
+  animation: intro-rise 500ms ease-out backwards;
+  /* min() caps the stagger so long lists still finish in time */
+  animation-delay: calc(800ms + min(var(--card-index), 9) * 150ms);
+}
+
+/* Reduced motion: no intro movement (7.3) */
+@media (prefers-reduced-motion: reduce) {
+
+  .app-header,
+  .graveyard--intro .graveyard-slot {
+    animation: none !important;
+  }
+}

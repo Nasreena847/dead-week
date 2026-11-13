@@ -76,6 +76,7 @@
     0%,
     100% {
         box-shadow:
+            inset 0 2px 8px rgba(0, 0, 0, 0.6),
             0 0 8px rgba(127, 255, 0, 0.5),
             0 0 20px rgba(127, 255, 0, 0.25),
             0 4px 20px rgba(0, 0, 0, 0.7);
@@ -83,6 +84,7 @@
 
     50% {
         box-shadow:
+            inset 0 2px 8px rgba(0, 0, 0, 0.6),
             0 0 18px rgba(127, 255, 0, 0.85),
             0 0 40px rgba(127, 255, 0, 0.45),
             0 4px 20px rgba(0, 0, 0, 0.7);
@@ -96,11 +98,26 @@
 .tombstone {
     position: relative;
     /* stacking context for ::after overlays */
-    background-color: var(--color-surface, #1a0d2e);
+    /* stone texture: faint horizontal grain over a base gradient */
+    background:
+        repeating-linear-gradient(0deg,
+            transparent 0px,
+            transparent 3px,
+            rgba(255, 255, 255, 0.015) 3px,
+            rgba(255, 255, 255, 0.015) 4px),
+        linear-gradient(160deg,
+            var(--color-surface-2, #2d1b4e) 0%,
+            var(--color-surface, #1a0d2e) 60%,
+            #120820 100%);
     border: 1px solid var(--color-border, #3d2060);
-    border-radius: 8px;
-    padding: var(--space-4, 1rem) var(--space-6, 1.5rem) var(--space-6, 1.5rem);
-    box-shadow: var(--shadow-surface, 0 4px 20px rgba(0, 0, 0, 0.7));
+    /* arched top, squared bottom */
+    border-radius: 50% 50% 8px 8px / 20% 20% 8px 8px;
+    /* extra top padding keeps content clear of the arch curve */
+    padding: var(--space-8, 2rem) var(--space-6, 1.5rem) var(--space-6, 1.5rem);
+    /* inset shadow = carved depth; outer shadow = drop shadow */
+    box-shadow:
+        inset 0 2px 8px rgba(0, 0, 0, 0.6),
+        0 4px 20px rgba(0, 0, 0, 0.7);
     overflow: hidden;
     /* keeps ::after pseudo-element clipped */
     /* transitions for smooth state changes */
@@ -111,9 +128,10 @@
    .tombstone-header — name + badge row
    --------------------------------------------------------- */
 .tombstone-header {
+    /* title stacks above the meter row */
     display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
+    flex-direction: column;
+    align-items: stretch;
     gap: var(--space-3, 0.75rem);
     margin-block-end: var(--space-2, 0.5rem);
 }
@@ -129,6 +147,10 @@
     line-height: 1.2;
     word-break: break-word;
     flex: 1 1 auto;
+    /* carved-into-stone effect */
+    text-shadow:
+        1px 1px 0 rgba(0, 0, 0, 0.8),
+        -1px -1px 0 rgba(255, 255, 255, 0.06);
 }
 
 /* ---------------------------------------------------------
@@ -223,8 +245,17 @@
     cursor: pointer;
     flex: 1 1 auto;
     min-width: 0;
+    min-height: 44px;
     font-size: 0.9375rem;
     color: var(--color-text, #e8e8e8);
+}
+
+/* Checkbox sized for easy tapping (at least 20x20px) */
+input[type="checkbox"].topic-checkbox {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    cursor: pointer;
 }
 
 /* Studied topic name — muted and struck through */
@@ -238,6 +269,12 @@
    --------------------------------------------------------- */
 .topic-remove {
     flex-shrink: 0;
+    /* 44x44px touch target, content centred; stays muted until hover */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
     background: transparent;
     color: var(--color-text-muted, #9b8faa);
     border: none;
@@ -277,20 +314,15 @@
 .add-topic-form input[type="text"] {
     font-size: 0.875rem;
     padding: var(--space-2, 0.5rem) var(--space-3, 0.75rem);
-}
-
-.add-topic-form button[type="submit"] {
-    align-self: flex-start;
-    background-color: var(--color-surface-2, #2d1b4e);
-    color: var(--color-text, #e8e8e8);
     border: 1px solid var(--color-border, #3d2060);
-    font-size: 0.875rem;
 }
 
-.add-topic-form button[type="submit"]:hover {
-    border-color: var(--color-accent, #ff6b35);
-    color: var(--color-accent, #ff6b35);
+.add-topic-form input[type="text"]:focus,
+.add-topic-form input[type="text"]:focus-visible {
+    outline: 2px solid var(--color-accent, #ff6b35);
+    outline-offset: 2px;
 }
+
 
 /* =========================================================
    Per-state visual treatments
@@ -472,7 +504,177 @@
     /* Haunted state still shows glow and cracks, just without motion */
     .tombstone[data-state="haunted"] {
         box-shadow:
+            inset 0 2px 8px rgba(0, 0, 0, 0.6),
             0 0 14px rgba(127, 255, 0, 0.5),
             0 4px 20px rgba(0, 0, 0, 0.7);
     }
+}
+
+/* =========================================================
+   .curse-meter — bar meter with numeric + state label
+   Requirements: 9.2, 9.3, 9.4, 9.5
+   ========================================================= */
+.curse-meter {
+    /* --meter-color is set per state below; fill and glow both read it */
+    --meter-color: var(--curse-calm, #7b68ee);
+    /* row: track on the left, number + state label on the right */
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-3, 0.75rem);
+    width: 100%;
+    margin-block-end: var(--space-3, 0.75rem);
+}
+
+.curse-meter[data-state="calm"] {
+    --meter-color: var(--curse-calm, #7b68ee);
+}
+
+.curse-meter[data-state="flickering"] {
+    --meter-color: var(--curse-flickering, #ff6b35);
+}
+
+.curse-meter[data-state="cracked"] {
+    --meter-color: var(--curse-cracked, #e84040);
+}
+
+.curse-meter[data-state="haunted"] {
+    --meter-color: var(--curse-haunted, #cc0000);
+}
+
+/* Track: full-width, rounded ends, dark background */
+.curse-meter__track {
+    flex: 1 1 auto;
+    min-width: 0;
+    /* 18px tall (>= 16px); the border + bg keep an empty track visible at level 0 */
+    height: 1.125rem;
+    border-radius: 999px;
+    background-color: var(--color-bg, #0d0d0d);
+    border: 1px solid var(--color-text-muted, #9b8faa);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.8);
+    overflow: hidden;
+    /* clips the fill to the rounded ends */
+}
+
+/* Fill: width is set inline (0–100%); colour and glow follow state */
+.curse-meter__fill {
+    height: 100%;
+    border-radius: 999px;
+    background-color: var(--meter-color);
+    box-shadow:
+        0 0 6px var(--meter-color),
+        0 0 12px var(--meter-color);
+    transition: width 0.3s ease;
+}
+
+/* Label beside the bar: number then state */
+.curse-meter__label {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: var(--space-2, 0.5rem);
+    font-size: 0.875rem;
+}
+
+.curse-meter__number {
+    font-weight: 700;
+    color: var(--color-text, #e8e8e8);
+}
+
+.curse-meter__state {
+    color: var(--color-text-muted, #9b8faa);
+    text-transform: capitalize;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .curse-meter__fill {
+        transition: none;
+    }
+}
+
+/* =========================================================
+   Haunted ghost + days-left label
+   Requirements: 6.6, 6.7, 10.4, 10.5
+   The ghost-float keyframe is defined in atmosphere.css.
+   ========================================================= */
+
+/* Days-left label: small, muted secondary text under the exam date */
+.tombstone-days-left {
+    font-size: 0.8125rem;
+    color: var(--color-text-muted, #9b8faa);
+    margin: 0 0 var(--space-3, 0.75rem);
+    letter-spacing: 0.02em;
+}
+
+/* Floating ghost inside the haunted card (inline SVG, aria-hidden in markup).
+   Anchored bottom-right so it avoids the header/badge; decorative only. */
+.tombstone-ghost {
+    position: absolute;
+    inset-block-end: var(--space-3, 0.75rem);
+    inset-inline-end: var(--space-3, 0.75rem);
+    width: 2.5rem;
+    height: 2.5rem;
+    z-index: 1;
+    pointer-events: none;
+    /* chartreuse fill + glow; svg inherits via currentColor/fill */
+    color: var(--color-accent-2, #7fff00);
+    filter: drop-shadow(0 0 6px rgba(127, 255, 0, 0.6));
+    animation: ghost-float 4s ease-in-out alternate infinite;
+}
+
+.tombstone-ghost svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: var(--color-accent-2, #7fff00);
+}
+
+/* Reduced motion: keep the ghost visible, stop it floating */
+@media (prefers-reduced-motion: reduce) {
+    .tombstone-ghost {
+        animation: none !important;
+    }
+}
+
+/* Delete confirmation row */
+.tombstone-delete-confirm {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.tombstone-delete-confirm__text {
+    flex: 1 1 100%;
+    font-size: 0.875rem;
+    color: var(--color-text-muted, #9b8faa);
+}
+
+.tombstone-delete-confirm .tombstone-delete {
+    flex: 1 1 0;
+    width: auto;
+}
+
+.tombstone-delete-cancel {
+    flex: 1 1 0;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    background: transparent;
+    color: inherit;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.tombstone-delete-cancel:focus-visible {
+    outline: 2px solid var(--color-accent, #b57bff);
+    outline-offset: 2px;
+}
+/* Empty-state message when a subject has no topics */
+.topic-list-empty {
+    margin: 0 0 var(--space-3, 0.75rem);
+    font-size: 0.9375rem;
+    font-style: italic;
+    color: var(--color-text-muted, #9b8faa);
 }

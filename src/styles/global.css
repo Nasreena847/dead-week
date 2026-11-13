@@ -16,24 +16,34 @@
    --------------------------------------------------------- */
 :root {
   /* Backgrounds */
-  --color-bg: #0d0d0d;          /* near-black page background           */
-  --color-surface: #1a0d2e;     /* deep purple — card/panel surface      */
-  --color-surface-2: #2d1b4e;   /* medium purple — elevated surface      */
+  --color-bg: #0d0d0d;
+  /* near-black page background           */
+  --color-surface: #1a0d2e;
+  /* deep purple — card/panel surface      */
+  --color-surface-2: #2d1b4e;
+  /* medium purple — elevated surface      */
 
   /* Accents */
-  --color-accent: #ff6b35;      /* glowing orange — primary accent       */
-  --color-accent-2: #7fff00;    /* chartreuse/green glow — secondary     */
+  --color-accent: #ff6b35;
+  /* glowing orange — primary accent       */
+  --color-accent-2: #7fff00;
+  /* chartreuse/green glow — secondary     */
 
   /* Text */
-  --color-text: #e8e8e8;        /* light grey body copy                  */
-  --color-text-muted: #9b8faa;  /* muted purple-tinted secondary text    */
+  --color-text: #e8e8e8;
+  /* light grey body copy                  */
+  --color-text-muted: #9b8faa;
+  /* muted purple-tinted secondary text    */
 
   /* Semantic */
-  --color-error: #ff4d4d;       /* red — validation errors               */
-  --color-border: #3d2060;      /* subtle purple border                  */
+  --color-error: #ff4d4d;
+  /* red — validation errors               */
+  --color-border: #3d2060;
+  /* subtle purple border                  */
 
   /* Typography */
-  --font-display: 'Creepster', 'Papyrus', fantasy; /* gothic headings    */
+  --font-display: 'Creepster', 'Papyrus', fantasy;
+  /* gothic headings    */
   --font-body: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, Consolas, 'Courier New', monospace;
 
@@ -42,17 +52,50 @@
   --line-height-base: 1.6;
 
   /* Spacing scale */
-  --space-1: 0.25rem;   /*  4px */
-  --space-2: 0.5rem;    /*  8px */
-  --space-3: 0.75rem;   /* 12px */
-  --space-4: 1rem;      /* 16px */
-  --space-6: 1.5rem;    /* 24px */
-  --space-8: 2rem;      /* 32px */
+  --space-1: 0.25rem;
+  /*  4px */
+  --space-2: 0.5rem;
+  /*  8px */
+  --space-3: 0.75rem;
+  /* 12px */
+  --space-4: 1rem;
+  /* 16px */
+  --space-6: 1.5rem;
+  /* 24px */
+  --space-8: 2rem;
+  /* 32px */
+  --space-12: 3rem;
+  /* 48px */
 
   /* Shadows / glows */
   --glow-accent: 0 0 8px rgba(255, 107, 53, 0.6);
   --glow-accent-2: 0 0 8px rgba(127, 255, 0, 0.5);
   --shadow-surface: 0 4px 20px rgba(0, 0, 0, 0.7);
+
+  /* Atmosphere */
+  --color-sky-top: #050510;
+  /* near-black top of night sky  */
+  --color-sky-mid: #0d0622;
+  /* deep indigo midpoint          */
+  --color-ground: #0a0614;
+  /* very dark ground strip        */
+  --color-moon: #fff8dc;
+  /* warm ivory moon               */
+  --color-moon-glow: rgba(255, 248, 220, 0.25);
+
+  /* CurseMeter state colours */
+  --curse-calm: #7b68ee;
+  /* muted purple — calm       */
+  --curse-flickering: #ff6b35;
+  /* orange accent — flickering */
+  --curse-cracked: #e84040;
+  /* red-orange — cracked      */
+  --curse-haunted: #cc0000;
+  /* deep red — haunted        */
+
+  /* Layout */
+  --max-width-app: 1100px;
+  --max-width-form: 480px;
 }
 
 /* ---------------------------------------------------------
@@ -77,6 +120,8 @@ body {
   line-height: var(--line-height-base);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  /* prevent horizontal scroll at all breakpoints — Req 1.3 */
 }
 
 /* ---------------------------------------------------------
@@ -95,10 +140,21 @@ h6 {
   margin-block-end: var(--space-4);
 }
 
-h1 { font-size: 3rem; }
-h2 { font-size: 2.25rem; }
-h3 { font-size: 1.75rem; }
-h4 { font-size: 1.375rem; }
+h1 {
+  font-size: 3rem;
+}
+
+h2 {
+  font-size: 2.25rem;
+}
+
+h3 {
+  font-size: 1.75rem;
+}
+
+h4 {
+  font-size: 1.375rem;
+}
 
 /* ---------------------------------------------------------
    Paragraphs and inline text
@@ -137,6 +193,9 @@ select {
   font-family: var(--font-body);
   font-size: var(--font-size-base);
   width: 100%;
+  /* 44px minimum touch target */
+  min-width: 44px;
+  min-height: 44px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -168,8 +227,15 @@ button {
   font-size: var(--font-size-base);
   border: none;
   border-radius: 4px;
-  padding: var(--space-2) var(--space-4);
-  transition: opacity 0.15s ease, box-shadow 0.15s ease;
+  /* Minimum 44px touch target height; padding gives enough horizontal space */
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-6);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    opacity 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 button:hover {
@@ -181,15 +247,18 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
-/* Primary action button */
+/* Primary action button — glowing orange */
 .btn-primary {
   background-color: var(--color-accent);
   color: #000;
   font-weight: 600;
+  box-shadow: var(--glow-accent);
 }
 
 .btn-primary:hover {
-  box-shadow: var(--glow-accent);
+  background-color: var(--color-accent);
+  color: #000;
+  box-shadow: 0 0 14px rgba(255, 107, 53, 0.9);
   opacity: 1;
 }
 
@@ -202,13 +271,22 @@ button:focus-visible {
 
 .btn-danger:hover {
   background-color: rgba(255, 77, 77, 0.15);
+  opacity: 1;
 }
 
-/* Ghost / secondary button */
+/* Secondary button — outlined purple (.btn-ghost kept as an alias) */
+.btn-secondary,
 .btn-ghost {
-  background-color: var(--color-surface-2);
+  background-color: transparent;
   color: var(--color-text);
   border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover,
+.btn-ghost:hover {
+  background-color: var(--color-surface-2);
+  border-color: var(--color-surface-2);
+  opacity: 1;
 }
 
 /* Checkbox */
@@ -282,4 +360,15 @@ input[type="checkbox"] {
   border-radius: 8px;
   padding: var(--space-4);
   box-shadow: var(--shadow-surface);
+}
+
+/* ── Subject form panel ─────────────────────────────────── */
+.subject-form-panel {
+  max-width: var(--max-width-form);
+  margin-inline: auto;
+  padding: var(--space-4);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  box-shadow: 0 0 12px rgba(255, 107, 53, 0.2);
 }

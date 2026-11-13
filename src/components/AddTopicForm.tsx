@@ -42,7 +42,7 @@ export function AddTopicForm({ existingTopics, onAdd }: AddTopicFormProps) {
           </span>
         )}
       </div>
-      <button type="submit">Add Topic</button>
+      <button type="submit" className="btn-secondary">Add Topic</button>
     </form>
   );
 }

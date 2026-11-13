@@ -87,102 +87,109 @@ export function AddSubjectForm({ onAdd }: AddSubjectFormProps) {
   }
 
   return (
-    <form className="add-subject-form" onSubmit={handleSubmit} noValidate>
-      <h2>Add Subject</h2>
+    <div className="subject-form-panel">
+      <form className="add-subject-form" onSubmit={handleSubmit} noValidate>
+        <h2>Add Subject</h2>
 
-      {/* Subject name */}
-      <div className="form-field">
-        <label htmlFor="subject-name">Subject name</label>
-        <input
-          id="subject-name"
-          type="text"
-          value={name}
-          onChange={(e) => {
-            setName(e.target.value);
-            setErrors((prev) => ({ ...prev, name: undefined }));
-          }}
-          placeholder="e.g. Advanced Algorithms"
-          aria-describedby={errors.name ? 'subject-name-error' : undefined}
-        />
-        {errors.name && (
-          <span id="subject-name-error" className="field-error" role="alert">
-            {errors.name}
-          </span>
-        )}
-      </div>
-
-      {/* Exam date */}
-      <div className="form-field">
-        <label htmlFor="exam-date">Exam date</label>
-        <input
-          id="exam-date"
-          type="date"
-          value={examDate}
-          onChange={(e) => {
-            setExamDate(e.target.value);
-            setErrors((prev) => ({ ...prev, examDate: undefined }));
-          }}
-          aria-describedby={errors.examDate ? 'exam-date-error' : undefined}
-        />
-        {errors.examDate && (
-          <span id="exam-date-error" className="field-error" role="alert">
-            {errors.examDate}
-          </span>
-        )}
-      </div>
-
-      {/* Topics */}
-      <div className="form-field">
-        <label htmlFor="topic-input">Topics</label>
-
-        {topics.length > 0 && (
-          <ul className="topic-draft-list">
-            {topics.map((topic, index) => (
-              <li key={index} className="topic-draft-item">
-                <span>{topic}</span>
-                <button
-                  type="button"
-                  onClick={() => handleRemoveTopic(index)}
-                  aria-label={`Remove topic "${topic}"`}
-                >
-                  ✕
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-
-        <div className="topic-input-row">
+        {/* Subject name */}
+        <div className="form-field">
+          <label htmlFor="subject-name">Subject name</label>
           <input
-            id="topic-input"
+            id="subject-name"
             type="text"
-            value={topicInput}
+            value={name}
             onChange={(e) => {
-              setTopicInput(e.target.value);
-              setTopicInputError(null);
+              setName(e.target.value);
+              setErrors((prev) => ({ ...prev, name: undefined }));
             }}
-            onKeyDown={handleTopicInputKeyDown}
-            placeholder="Add a topic and press Enter or click +"
-            aria-describedby={topicInputError ? 'topic-input-error' : undefined}
+            placeholder="e.g. Advanced Algorithms"
+            aria-describedby={errors.name ? 'subject-name-error' : undefined}
           />
-          <button type="button" onClick={handleAddTopic} aria-label="Add topic">
-            +
-          </button>
+          {errors.name && (
+            <span id="subject-name-error" className="field-error" role="alert">
+              {errors.name}
+            </span>
+          )}
         </div>
 
-        {topicInputError && (
-          <span id="topic-input-error" className="field-error" role="alert">
-            {topicInputError}
-          </span>
-        )}
-        {errors.topics && (
-          <span id="topics-error" className="field-error" role="alert">
-            {errors.topics}
-          </span>
-        )}
-      </div>
+        {/* Exam date */}
+        <div className="form-field">
+          <label htmlFor="exam-date">Exam date</label>
+          <input
+            id="exam-date"
+            type="date"
+            value={examDate}
+            onChange={(e) => {
+              setExamDate(e.target.value);
+              setErrors((prev) => ({ ...prev, examDate: undefined }));
+            }}
+            aria-describedby={errors.examDate ? 'exam-date-error' : undefined}
+          />
+          {errors.examDate && (
+            <span id="exam-date-error" className="field-error" role="alert">
+              {errors.examDate}
+            </span>
+          )}
+        </div>
 
-      <button type="submit">Add Subject</button>
-    </form>
+        {/* Topics */}
+        <div className="form-field">
+          <label htmlFor="topic-input">Topics</label>
+
+          {topics.length > 0 && (
+            <ul className="topic-draft-list">
+              {topics.map((topic, index) => (
+                <li key={index} className="topic-draft-item">
+                  <span>{topic}</span>
+                  <button
+                    type="button"
+                    onClick={() => handleRemoveTopic(index)}
+                    aria-label={`Remove topic "${topic}"`}
+                  >
+                    ✕
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <div className="topic-input-row">
+            <input
+              id="topic-input"
+              type="text"
+              value={topicInput}
+              onChange={(e) => {
+                setTopicInput(e.target.value);
+                setTopicInputError(null);
+              }}
+              onKeyDown={handleTopicInputKeyDown}
+              placeholder="Add a topic and press Enter or click +"
+              aria-describedby={topicInputError ? 'topic-input-error' : undefined}
+            />
+            <button
+              type="button"
+              className="btn-secondary"
+              onClick={handleAddTopic}
+              aria-label="Add topic"
+            >
+              +
+            </button>
+          </div>
+
+          {topicInputError && (
+            <span id="topic-input-error" className="field-error" role="alert">
+              {topicInputError}
+            </span>
+          )}
+          {errors.topics && (
+            <span id="topics-error" className="field-error" role="alert">
+              {errors.topics}
+            </span>
+          )}
+        </div>
+
+        <button type="submit" className="btn-primary">Add Subject</button>
+      </form>
+    </div>
   );
 }

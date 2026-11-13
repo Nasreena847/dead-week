@@ -1,0 +1,619 @@
+{
+  "pbtResults": {
+    "11.4 Write property test for `Graveyard` empty state": {
+      "status": "passed",
+      "lastRunTimestamp": 1794322052406
+    }
+  },
+  "executionHistory": {
+    "1.1 Add new CSS custom properties to `global.css` `:root`": [
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793874974760
+      },
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793874995548
+      },
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793875460118
+      }
+    ],
+    "1.2 Update button variant styles in `global.css`": [
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793874975427
+      },
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793875005310
+      },
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793875472056
+      }
+    ],
+    "1.3 Add app-level layout styles to `src/App.css`": [
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793874975758
+      },
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793875015632
+      },
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793875478945
+      }
+    ],
+    "2.1 Create `src/utils/formatDaysLeft.ts`": [
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793874975984
+      },
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793875021523
+      },
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793875485514
+      }
+    ],
+    "3. Checkpoint — Ensure utility tests pass": [
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793874976143
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794322085476
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794389589866
+      }
+    ],
+    "4.1 Create `src/styles/atmosphere.css`": [
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793874976331
+      },
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793875501621
+      },
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1794045691736
+      }
+    ],
+    "4.2 Create `src/components/AtmosphereLayer.tsx`": [
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793874976510
+      },
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793875509112
+      },
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1794045698108
+      }
+    ],
+    "5.1 Create `src/components/AppHeader.tsx`": [
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793874976671
+      },
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793875518700
+      },
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1794045704888
+      }
+    ],
+    "6.1 Create `src/components/CurseMeter.tsx`": [
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793874976869
+      },
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793875524601
+      },
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1794045711445
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794236425609
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794236436990
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794320561301
+      }
+    ],
+    "6.2 Add `.curse-meter` styles to `src/styles/tombstone.css`": [
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793874977057
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794320774427
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794320936145
+      }
+    ],
+    "7.1 Update `src/styles/tombstone.css` with card shape and texture": [
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793874977275
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794320954134
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794321003451
+      }
+    ],
+    "7.2 Add `tombstone-ghost` styles and `tombstone-days-left` styles to `src/styles/tombstone.css`": [
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793874977532
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794320954284
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794321004126
+      }
+    ],
+    "7.3 Update `src/components/Tombstone.tsx`": [
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793874977902
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794321626756
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794321827506
+      }
+    ],
+    "8.1 Update `src/components/TopicItem.tsx` checkbox and remove-button sizing": [
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793874978123
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794321626997
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794321827950
+      }
+    ],
+    "8.2 Update `src/styles/tombstone.css` topic checkbox and remove-button rules": [
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793874978353
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794321845507
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794321889250
+      }
+    ],
+    "9.1 Update `src/components/AddTopicForm.tsx`": [
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793874978567
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794321627164
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794321826806
+      }
+    ],
+    "9.2 Update `src/styles/tombstone.css` add-topic-form styles": [
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793874978749
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794321846054
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794321888611
+      }
+    ],
+    "10.1 Update `src/components/AddSubjectForm.tsx`": [
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793874978958
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794320774545
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794320936333
+      }
+    ],
+    "10.2 Add `.subject-form-panel` styles to `global.css` or a new `src/styles/form.css`": [
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793874979154
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794320774739
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794320936684
+      }
+    ],
+    "11.1 Update `src/styles/graveyard.css` responsive grid": [
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793874979350
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794320774866
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794320936000
+      }
+    ],
+    "11.2 Update `src/components/Graveyard.tsx` empty state": [
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793874979563
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794321627383
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794321825759
+      }
+    ],
+    "11.3 Update `src/styles/graveyard.css` empty-state ghost styles": [
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793874980017
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794321627563
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794321826319
+      }
+    ],
+    "12.1 Update `src/App.tsx`": [
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793874980218
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794321896415
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794321993900
+      }
+    ],
+    "12.2 Update `src/App.css` layout rules": [
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793874980528
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794321896740
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794321994284
+      }
+    ],
+    "14. Final checkpoint — Build and tests pass": [
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793874980707
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794389595974
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794389652196
+      }
+    ],
+    "1. Extend CSS design tokens and global styles": [
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793875479101
+      }
+    ],
+    "2. Create `formatDaysLeft` and `formatExamDate` utility functions": [
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1793875486686
+      }
+    ],
+    "4. Create `AtmosphereLayer` component and styles": [
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1794045698405
+      }
+    ],
+    "5. Create `AppHeader` component": [
+      {
+        "executionId": "b0a29dcb-e75f-4cc0-b550-66dbe7701db2",
+        "chatSessionId": "sess_462dbf16-7da7-49a4-9823-e748c77a9da1",
+        "timestamp": 1794045705108
+      }
+    ],
+    "2.2 Write property tests for `formatDaysLeft` and `formatExamDate`": [
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794320677510
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794320698806
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794320764612
+      }
+    ],
+    "6.3 Write property tests for `CurseMeter`": [
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794320677624
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794321021734
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794321615891
+      }
+    ],
+    "7.4 Write property tests for `Tombstone`": [
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794320677758
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794322002741
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794322084793
+      }
+    ],
+    "11.4 Write property test for `Graveyard` empty state": [
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794320677910
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794322003007
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794322084163
+      }
+    ],
+    "13.1 Write property tests for `AddSubjectForm`": [
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794320678026
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794322003195
+      },
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794322083534
+      }
+    ],
+    "6. Create `CurseMeter` component": [
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794320936533
+      }
+    ],
+    "10. Modify `AddSubjectForm` component and styles": [
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794320936833
+      }
+    ],
+    "11. Modify `Graveyard` component and grid styles": [
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794321826552
+      }
+    ],
+    "7. Modify `Tombstone` component and card styles": [
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794321827811
+      }
+    ],
+    "9. Modify `AddTopicForm` component": [
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794321888921
+      }
+    ],
+    "8. Modify `TopicItem` and `TopicList` components": [
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794321889525
+      }
+    ],
+    "12. Modify `App.tsx` and wire all new components": [
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794321994490
+      }
+    ],
+    "13. Modify `AddSubjectForm` property tests": [
+      {
+        "executionId": "071d331e-79d6-46d1-b71c-7ffd49b78e0b",
+        "chatSessionId": "sess_157a6f95-ab7f-4499-a9ca-1c2bc336ecd7",
+        "timestamp": 1794322083787
+      }
+    ]
+  }
+}

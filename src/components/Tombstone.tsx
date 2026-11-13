@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import type { Subject } from '../types';
 import { getTombstoneState } from '../utils/getTombstoneState';
-import { CurseLevelBadge } from './CurseLevelBadge';
+import { formatDaysLeft, formatExamDate } from '../utils/formatDaysLeft';
+import { CurseMeter } from './CurseMeter';
 import { TopicList } from './TopicList';
 import { AddTopicForm } from './AddTopicForm';
 
@@ -14,14 +16,24 @@ interface TombstoneProps {
 
 export function Tombstone({ subject, onDelete, onAddTopic, onRemoveTopic, onToggleTopic }: TombstoneProps) {
   const state = getTombstoneState(subject.curseLevel);
+  // Two-step delete: first click asks for confirmation
+  const [confirmingDelete, setConfirmingDelete] = useState<boolean>(false);
 
   return (
     <article className="tombstone" data-state={state}>
+      {state === 'haunted' && (
+        <div className="tombstone-ghost" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C7.58 2 4 5.58 4 10v11l2.67-2 2.66 2L12 19l2.67 2 2.66-2L20 21V10c0-4.42-3.58-8-8-8zm-3 9a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm6 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3z" />
+          </svg>
+        </div>
+      )}
       <header className="tombstone-header">
         <h2 className="tombstone-name">{subject.name}</h2>
-        <CurseLevelBadge curseLevel={subject.curseLevel} />
+        <CurseMeter curseLevel={subject.curseLevel} state={state} />
       </header>
-      <p className="tombstone-exam-date">Exam: {subject.examDate}</p>
+      <p className="tombstone-exam-date">Exam: {formatExamDate(subject.examDate)}</p>
+      <p className="tombstone-days-left">{formatDaysLeft(subject.examDate)}</p>
       <TopicList
         topics={subject.topics}
         onToggle={onToggleTopic}
@@ -31,14 +43,26 @@ export function Tombstone({ subject, onDelete, onAddTopic, onRemoveTopic, onTogg
         existingTopics={subject.topics.map((t) => t.name)}
         onAdd={onAddTopic}
       />
-      <button
-        type="button"
-        className="tombstone-delete"
-        onClick={onDelete}
-        aria-label={`Delete subject: ${subject.name}`}
-      >
-        Delete Subject
-      </button>
+      {confirmingDelete ? (
+        <div className="tombstone-delete-confirm" role="group" aria-label={`Confirm deleting ${subject.name}`}>
+          <span className="tombstone-delete-confirm__text">Are you sure?</span>
+          <button type="button" className="tombstone-delete" onClick={onDelete}>
+            Yes, delete
+          </button>
+          <button type="button" className="tombstone-delete-cancel" onClick={() => setConfirmingDelete(false)}>
+            Cancel
+          </button>
+        </div>
+      ) : (
+        <button
+          type="button"
+          className="tombstone-delete"
+          onClick={() => setConfirmingDelete(true)}
+          aria-label={`Delete subject: ${subject.name}`}
+        >
+          Delete Subject
+        </button>
+      )}
     </article>
   );
 }

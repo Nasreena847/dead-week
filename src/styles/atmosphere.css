@@ -1,0 +1,145 @@
+/* =========================================================
+   AtmosphereLayer — full-viewport decorative background
+   Requirements: 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 14.6
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   @keyframes
+   --------------------------------------------------------- */
+
+/* Fog layer 1: slower left-to-right drift */
+@keyframes fog-drift-1 {
+  0% {
+    transform: translateX(-20%);
+  }
+  100% {
+    transform: translateX(20%);
+  }
+}
+
+/* Fog layer 2: faster right-to-left drift (offset phase) */
+@keyframes fog-drift-2 {
+  0% {
+    transform: translateX(15%);
+  }
+  100% {
+    transform: translateX(-15%);
+  }
+}
+
+/* Ghost float: gentle vertical bob */
+@keyframes ghost-float {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    transform: translateY(-14px) scale(1.04);
+  }
+}
+
+/* ---------------------------------------------------------
+   .atmosphere — fixed full-viewport container
+   Sits behind all content via z-index: 0 (App root is z-index: 1+)
+   pointer-events: none so no clicks are swallowed.
+   --------------------------------------------------------- */
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+
+  /* Night-sky radial gradient: near-black top fading to deep indigo */
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      var(--color-sky-mid, #0d0622) 0%,
+      var(--color-sky-top, #050510) 65%
+    );
+}
+
+/* ---------------------------------------------------------
+   .atmo-moon — pure-CSS glowing moon
+   Positioned in the upper-right area
+   --------------------------------------------------------- */
+.atmo-moon {
+  position: absolute;
+  top: 6%;
+  right: 12%;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 38% 38%,
+    #fffef0 0%,
+    var(--color-moon, #fff8dc) 55%,
+    #d4c97a 100%
+  );
+  /* Layered glow: tight core + wide atmospheric halo */
+  box-shadow:
+    0 0 18px 6px var(--color-moon-glow, rgba(255, 248, 220, 0.25)),
+    0 0 60px 20px rgba(255, 248, 220, 0.12),
+    0 0 120px 50px rgba(200, 190, 100, 0.06);
+}
+
+/* ---------------------------------------------------------
+   .fog — shared fog-layer base
+   Two wide, semi-transparent strips that drift horizontally.
+   --------------------------------------------------------- */
+.fog {
+  position: absolute;
+  left: -30%;
+  width: 160%;         /* wider than viewport so drift doesn't reveal edges */
+  /* Height and vertical position set per-layer below */
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(180, 160, 220, 0.07) 0%,
+    rgba(100, 80, 160, 0.04) 40%,
+    transparent 70%
+  );
+  border-radius: 50%;
+}
+
+/* Fog layer 1: sits at ~65% height, 40 s drift */
+.fog--1 {
+  bottom: 28%;
+  height: 180px;
+  animation: fog-drift-1 40s linear infinite alternate;
+  opacity: 0.8;
+}
+
+/* Fog layer 2: sits lower at ~45% height, 60 s drift (offset direction) */
+.fog--2 {
+  bottom: 14%;
+  height: 220px;
+  animation: fog-drift-2 60s linear infinite alternate;
+  opacity: 0.6;
+}
+
+/* ---------------------------------------------------------
+   .atmo-ground — dark ground strip at viewport bottom
+   --------------------------------------------------------- */
+.atmo-ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--color-ground, #0a0614) 60%
+  );
+}
+
+/* ---------------------------------------------------------
+   Accessibility — reduced motion
+   Requirements: 11.6, 14.6
+   Freezes fog drift; preserves all static visuals.
+   --------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .fog {
+    animation: none !important;
+    transition: none !important;
+  }
+}

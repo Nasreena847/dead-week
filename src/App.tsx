@@ -1,9 +1,14 @@
 import './styles/global.css';
 import './styles/graveyard.css';
 import './styles/tombstone.css';
+import './styles/wisp.css';
+import './App.css';
 import { useSubjects } from './hooks/useSubjects';
 import { AddSubjectForm } from './components/AddSubjectForm';
 import { Graveyard } from './components/Graveyard';
+import { AtmosphereLayer } from './components/AtmosphereLayer';
+import { AppHeader } from './components/AppHeader';
+import { Wisp } from './components/Wisp';
 
 export default function App() {
   const {
@@ -18,24 +23,26 @@ export default function App() {
 
   return (
     <div className="app">
+      <AtmosphereLayer />
       {storageError && (
         <div className="storage-error-banner" role="alert">
           {storageError}
         </div>
       )}
-      <header className="app-header">
-        <h1>☠ Dead Week</h1>
-      </header>
+      <AppHeader />
       <main className="app-main">
-        <AddSubjectForm onAdd={addSubject} />
-        <Graveyard
-          subjects={subjects}
-          onDelete={deleteSubject}
-          onAddTopic={addTopic}
-          onRemoveTopic={removeTopic}
-          onToggleTopic={toggleTopic}
-        />
+        <div className="app-content">
+          <AddSubjectForm onAdd={addSubject} />
+          <Graveyard
+            subjects={subjects}
+            onDelete={deleteSubject}
+            onAddTopic={addTopic}
+            onRemoveTopic={removeTopic}
+            onToggleTopic={toggleTopic}
+          />
+        </div>
       </main>
+      <Wisp subjects={subjects} />
     </div>
   );
 }

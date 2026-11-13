@@ -12,6 +12,7 @@ export function TopicItem({ topic, onToggle, onRemove }: TopicItemProps) {
       <label className="topic-label">
         <input
           type="checkbox"
+          className="topic-checkbox"
           checked={topic.studied}
           onChange={onToggle}
         />
