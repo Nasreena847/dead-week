@@ -1,102 +1,8 @@
 /* =========================================================
    Dead Week — Global stylesheet
-   Dark Halloween theme: deep purples, near-black, glowing accents.
+   All values come from tokens.css via var(). Fonts are loaded in index.html.
    ========================================================= */
-
-/* Gothic display font for headings */
-@import url('https://fonts.googleapis.com/css2?family=Creepster&display=swap');
-
-/* ---------------------------------------------------------
-   Design tokens (CSS custom properties)
-   Contrast notes (against --color-bg #0d0d0d):
-     --color-accent  #ff6b35  ≈ 6.1:1  ✓ (≥ 3:1)
-     --color-accent-2 #7fff00 ≈ 14.1:1 ✓
-     --color-text    #e8e8e8  ≈ 17.3:1 ✓
-     --color-error   #ff4d4d  ≈  4.6:1 ✓
-   --------------------------------------------------------- */
-:root {
-  /* Backgrounds */
-  --color-bg: #0d0d0d;
-  /* near-black page background           */
-  --color-surface: #1a0d2e;
-  /* deep purple — card/panel surface      */
-  --color-surface-2: #2d1b4e;
-  /* medium purple — elevated surface      */
-
-  /* Accents */
-  --color-accent: #ff6b35;
-  /* glowing orange — primary accent       */
-  --color-accent-2: #7fff00;
-  /* chartreuse/green glow — secondary     */
-
-  /* Text */
-  --color-text: #e8e8e8;
-  /* light grey body copy                  */
-  --color-text-muted: #9b8faa;
-  /* muted purple-tinted secondary text    */
-
-  /* Semantic */
-  --color-error: #ff4d4d;
-  /* red — validation errors               */
-  --color-border: #3d2060;
-  /* subtle purple border                  */
-
-  /* Typography */
-  --font-display: 'Creepster', 'Papyrus', fantasy;
-  /* gothic headings    */
-  --font-body: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: ui-monospace, Consolas, 'Courier New', monospace;
-
-  /* Sizing */
-  --font-size-base: 16px;
-  --line-height-base: 1.6;
-
-  /* Spacing scale */
-  --space-1: 0.25rem;
-  /*  4px */
-  --space-2: 0.5rem;
-  /*  8px */
-  --space-3: 0.75rem;
-  /* 12px */
-  --space-4: 1rem;
-  /* 16px */
-  --space-6: 1.5rem;
-  /* 24px */
-  --space-8: 2rem;
-  /* 32px */
-  --space-12: 3rem;
-  /* 48px */
-
-  /* Shadows / glows */
-  --glow-accent: 0 0 8px rgba(255, 107, 53, 0.6);
-  --glow-accent-2: 0 0 8px rgba(127, 255, 0, 0.5);
-  --shadow-surface: 0 4px 20px rgba(0, 0, 0, 0.7);
-
-  /* Atmosphere */
-  --color-sky-top: #050510;
-  /* near-black top of night sky  */
-  --color-sky-mid: #0d0622;
-  /* deep indigo midpoint          */
-  --color-ground: #0a0614;
-  /* very dark ground strip        */
-  --color-moon: #fff8dc;
-  /* warm ivory moon               */
-  --color-moon-glow: rgba(255, 248, 220, 0.25);
-
-  /* CurseMeter state colours */
-  --curse-calm: #7b68ee;
-  /* muted purple — calm       */
-  --curse-flickering: #ff6b35;
-  /* orange accent — flickering */
-  --curse-cracked: #e84040;
-  /* red-orange — cracked      */
-  --curse-haunted: #cc0000;
-  /* deep red — haunted        */
-
-  /* Layout */
-  --max-width-app: 1100px;
-  --max-width-form: 480px;
-}
+@import './tokens.css';
 
 /* ---------------------------------------------------------
    Base reset
@@ -108,24 +14,30 @@
 }
 
 html {
-  font-size: var(--font-size-base);
+  font-size: 16px;
 }
 
 body {
   margin: 0;
-  background-color: var(--color-bg);
+  background-color: var(--color-base);
   color: var(--color-text);
-  font-family: var(--font-body);
-  font-size: var(--font-size-base);
-  line-height: var(--line-height-base);
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* No horizontal scroll at 360 / 768 / 1280px */
   overflow-x: hidden;
-  /* prevent horizontal scroll at all breakpoints — Req 1.3 */
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
 }
 
 /* ---------------------------------------------------------
-   Headings — gothic display font
+   Headings: gothic display font. Everything else uses --font-ui.
    --------------------------------------------------------- */
 h1,
 h2,
@@ -134,10 +46,11 @@ h4,
 h5,
 h6 {
   font-family: var(--font-display);
-  color: var(--color-accent);
+  color: var(--color-primary);
+  font-weight: 400;
   line-height: 1.2;
-  margin-block-start: 0;
-  margin-block-end: var(--space-4);
+  margin-block: 0 var(--space-2);
+  overflow-wrap: anywhere;
 }
 
 h1 {
@@ -156,25 +69,43 @@ h4 {
   font-size: 1.375rem;
 }
 
-/* ---------------------------------------------------------
-   Paragraphs and inline text
-   --------------------------------------------------------- */
+h5 {
+  font-size: 1.125rem;
+}
+
+h6 {
+  font-size: 1rem;
+}
+
+/* Smaller headings on narrow phones */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 2.25rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+}
+
 p {
-  margin-block-start: 0;
-  margin-block-end: var(--space-4);
+  margin-block: 0 var(--space-2);
   color: var(--color-text);
 }
 
 a {
-  color: var(--color-accent);
+  color: var(--color-primary);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-a:hover,
+a:hover {
+  color: var(--color-primary-hover);
+}
+
 a:focus-visible {
-  color: var(--color-accent-2);
-  text-shadow: var(--glow-accent-2);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 /* ---------------------------------------------------------
@@ -185,31 +116,30 @@ input[type="date"],
 input[type="email"],
 textarea,
 select {
-  background-color: var(--color-surface);
+  background-color: var(--color-base);
   color: var(--color-text);
   border: 1px solid var(--color-border);
-  border-radius: 4px;
-  padding: var(--space-2) var(--space-3);
-  font-family: var(--font-body);
-  font-size: var(--font-size-base);
+  border-radius: var(--radius-sm);
+  padding: var(--space-1) var(--space-2);
+  font-family: var(--font-ui);
+  font-size: 1rem;
   width: 100%;
-  /* 44px minimum touch target */
-  min-width: 44px;
-  min-height: 44px;
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-input[type="text"]:focus,
-input[type="date"]:focus,
-input[type="email"]:focus,
-textarea:focus,
-select:focus {
-  outline: none;
-  border-color: var(--color-accent);
-  box-shadow: 0 0 0 2px rgba(255, 107, 53, 0.35);
+input[type="text"]:focus-visible,
+input[type="date"]:focus-visible,
+input[type="email"]:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-color: var(--color-primary);
 }
 
-/* Date input calendar icon colour fix for dark backgrounds */
+/* Calendar icon colour fix for dark backgrounds */
 input[type="date"]::-webkit-calendar-picker-indicator {
   filter: invert(0.8);
 }
@@ -221,115 +151,128 @@ label {
   margin-block-end: var(--space-1);
 }
 
-button {
-  cursor: pointer;
-  font-family: var(--font-body);
-  font-size: var(--font-size-base);
-  border: none;
-  border-radius: 4px;
-  /* Minimum 44px touch target height; padding gives enough horizontal space */
-  min-width: 44px;
-  min-height: 44px;
-  padding: var(--space-2) var(--space-6);
-  transition:
-    background-color 0.15s ease,
-    color 0.15s ease,
-    opacity 0.15s ease,
-    box-shadow 0.15s ease;
-}
-
-button:hover {
-  opacity: 0.88;
-}
-
-button:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
-/* Primary action button — glowing orange */
-.btn-primary {
-  background-color: var(--color-accent);
-  color: #000;
-  font-weight: 600;
-  box-shadow: var(--glow-accent);
-}
-
-.btn-primary:hover {
-  background-color: var(--color-accent);
-  color: #000;
-  box-shadow: 0 0 14px rgba(255, 107, 53, 0.9);
-  opacity: 1;
-}
-
-/* Danger / destructive button */
-.btn-danger {
-  background-color: transparent;
-  color: var(--color-error);
-  border: 1px solid var(--color-error);
-}
-
-.btn-danger:hover {
-  background-color: rgba(255, 77, 77, 0.15);
-  opacity: 1;
-}
-
-/* Secondary button — outlined purple (.btn-ghost kept as an alias) */
-.btn-secondary,
-.btn-ghost {
-  background-color: transparent;
-  color: var(--color-text);
-  border: 1px solid var(--color-border);
-}
-
-.btn-secondary:hover,
-.btn-ghost:hover {
-  background-color: var(--color-surface-2);
-  border-color: var(--color-surface-2);
-  opacity: 1;
-}
-
-/* Checkbox */
 input[type="checkbox"] {
-  accent-color: var(--color-accent);
+  accent-color: var(--color-primary);
   width: 1.1rem;
   height: 1.1rem;
   cursor: pointer;
 }
 
 /* ---------------------------------------------------------
+   Buttons
+   --------------------------------------------------------- */
+button {
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  /* 44px minimum touch target */
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  padding: var(--space-1) var(--space-3);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Primary: glowing orange fill */
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 600;
+  box-shadow: var(--shadow-glow-primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+  box-shadow: var(--shadow-glow-primary-strong);
+}
+
+.btn-primary:active:not(:disabled) {
+  background-color: var(--color-primary);
+  box-shadow: none;
+  transform: translateY(1px);
+}
+
+/* Secondary: purple outline (.btn-ghost kept as an alias) */
+.btn-secondary,
+.btn-ghost {
+  background-color: transparent;
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.btn-secondary:hover:not(:disabled),
+.btn-ghost:hover:not(:disabled) {
+  background-color: var(--color-surface-raised);
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-glow-purple);
+}
+
+.btn-secondary:active:not(:disabled),
+.btn-ghost:active:not(:disabled) {
+  background-color: var(--color-surface);
+  transform: translateY(1px);
+}
+
+/* Danger / destructive */
+.btn-danger {
+  background-color: transparent;
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--color-danger) 15%, transparent);
+}
+
+.btn-danger:active:not(:disabled) {
+  background-color: color-mix(in srgb, var(--color-danger) 25%, transparent);
+  transform: translateY(1px);
+}
+
+/* ---------------------------------------------------------
    Inline field validation error
-   Displayed adjacent to the input that failed validation.
    --------------------------------------------------------- */
 .field-error {
   display: block;
   font-size: 0.85rem;
-  color: var(--color-error);
+  color: var(--color-danger);
   margin-block-start: var(--space-1);
-  /* #ff4d4d on #0d0d0d ≈ 4.6:1 — passes 3:1 minimum */
 }
 
 /* ---------------------------------------------------------
    Non-blocking storage error banner
-   Appears at the top of the page when localStorage write fails.
    --------------------------------------------------------- */
 .storage-error-banner {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: #3d0000;
-  border-bottom: 2px solid var(--color-error);
-  color: var(--color-error);
+  background-color: color-mix(in srgb, var(--color-danger) 20%, var(--color-base));
+  border-bottom: 2px solid var(--color-danger);
+  color: var(--color-text);
   font-size: 0.9rem;
   text-align: center;
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-1) var(--space-2);
 }
 
 /* ---------------------------------------------------------
    Utility classes
    --------------------------------------------------------- */
-
-/* Visually hidden but accessible to screen readers */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -342,33 +285,66 @@ input[type="checkbox"] {
   border: 0;
 }
 
-/* Muted/secondary text */
+/* Small uppercase label */
+.label-caps {
+  font-family: var(--font-ui);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-spacing);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* 44px minimum touch target helper */
+.touch-target {
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+}
+
+/* Visible keyboard focus for any interactive element */
+:focus-visible {
+  outline: 2px solid var(--color-accent-orange);
+  outline-offset: 2px;
+}
+
 .text-muted {
   color: var(--color-text-muted);
 }
 
-/* Accent glow text */
 .text-accent {
-  color: var(--color-accent);
-  text-shadow: var(--glow-accent);
+  color: var(--color-primary);
+  text-shadow: var(--shadow-glow-primary);
 }
 
-/* Surface card */
 .card {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 8px;
-  padding: var(--space-4);
-  box-shadow: var(--shadow-surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-2);
+  box-shadow: var(--shadow-card);
 }
 
-/* ── Subject form panel ─────────────────────────────────── */
 .subject-form-panel {
   max-width: var(--max-width-form);
   margin-inline: auto;
-  padding: var(--space-4);
+  padding: var(--space-2);
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 8px;
-  box-shadow: 0 0 12px rgba(255, 107, 53, 0.2);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-glow-purple);
+}
+
+/* ---------------------------------------------------------
+   Reduced motion: disable non-essential animation and transition
+   --------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

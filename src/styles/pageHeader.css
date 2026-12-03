@@ -1,0 +1,111 @@
+/* Tombstones page header */
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.page-header__text {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.page-header__eyebrow {
+  margin: 0 0 var(--space-1);
+  color: var(--color-accent-orange);
+  font-family: var(--font-ui);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-spacing);
+  overflow-wrap: anywhere;
+}
+
+.page-header__title {
+  margin: 0 0 var(--space-1);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 400;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.page-header__title:focus-visible {
+  outline: 2px solid var(--color-accent-orange);
+  outline-offset: 4px;
+}
+
+.page-header__subtitle {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-family: var(--font-ui);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.page-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.page-header__btn {
+  min-height: var(--touch-target);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-md);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.page-header__btn:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.page-header__btn--ghost {
+  background: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.page-header__btn--ghost:hover {
+  border-color: var(--color-accent-orange);
+  box-shadow: var(--shadow-glow-orange);
+}
+
+.page-header__btn--primary {
+  background: var(--color-accent-orange);
+  color: var(--color-on-primary);
+  border: 1px solid var(--color-accent-orange);
+}
+
+.page-header__btn--primary:hover {
+  background: var(--color-accent-orange-hover);
+  box-shadow: var(--shadow-glow-orange);
+}
+
+/* Stack buttons full width under the title on small screens */
+@media (max-width: 639px) {
+  .page-header__actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .page-header__btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-header__btn {
+    transition: none;
+  }
+}

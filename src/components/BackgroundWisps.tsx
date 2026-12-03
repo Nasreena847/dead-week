@@ -2,17 +2,17 @@ import '../styles/wisp.css';
 
 /** Per-wisp placement: position, size and drift timing (slow, staggered). */
 const WISPS = [
-  { left: '6%', top: '38%', size: 70, duration: 90, delay: -10, opacity: 0.08 },
-  { left: '82%', top: '30%', size: 46, duration: 110, delay: -50, opacity: 0.06 },
-  { left: '24%', top: '68%', size: 56, duration: 100, delay: -30, opacity: 0.07 },
-  { left: '68%', top: '60%', size: 90, duration: 80, delay: -65, opacity: 0.06 },
-  { left: '47%', top: '18%', size: 40, duration: 70, delay: -20, opacity: 0.1 },
+  { left: '8%', top: '40%', size: 34, duration: 90, delay: -10, opacity: 0.35 },
+  { left: '84%', top: '28%', size: 26, duration: 110, delay: -50, opacity: 0.3 },
+  { left: '30%', top: '70%', size: 30, duration: 100, delay: -30, opacity: 0.28 },
+  { left: '66%', top: '58%', size: 38, duration: 80, delay: -65, opacity: 0.32 },
 ] as const;
 
 /**
- * Faint white translucent ghost silhouettes drifting behind the content.
- * Decorative only: no faces, pointer-events none (via CSS), lives inside the
- * aria-hidden atmosphere layer.
+ * A few faint, softly glowing white wisps (small flame-like curls, not ghost
+ * silhouettes) drifting behind the content. Decorative only: pointer-events
+ * none via CSS, inside the aria-hidden atmosphere layer. The glow comes from
+ * a CSS drop-shadow on .bg-wisp.
  */
 export function BackgroundWisps() {
   return (
@@ -22,9 +22,9 @@ export function BackgroundWisps() {
           key={i}
           className="bg-wisp"
           xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 40 48"
+          viewBox="0 0 24 40"
           width={w.size}
-          height={w.size * 1.2}
+          height={w.size * 1.6}
           style={{
             left: w.left,
             top: w.top,
@@ -33,7 +33,7 @@ export function BackgroundWisps() {
           }}
           fill={`rgba(255, 255, 255, ${w.opacity})`}
         >
-          <path d="M20 2C9 2 2 10 2 20L2 44L8 38L14 44L20 38L26 44L32 38L38 44L38 20C38 10 31 2 20 2Z" />
+          <path d="M12 1C14 10 22 16 22 27C22 34 17 39 12 39C7 39 2 34 2 27C2 20 8 18 9 12C10 8 11 5 12 1Z" />
         </svg>
       ))}
     </>

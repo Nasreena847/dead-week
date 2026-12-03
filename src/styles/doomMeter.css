@@ -1,0 +1,119 @@
+/* Aggregate Doom Meter (tombstones page). Tokens only. */
+.doom-meter {
+  background: var(--color-panel);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-panel);
+  padding: var(--space-3);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+}
+
+.doom-meter__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.doom-meter__label {
+  margin: 0;
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-spacing);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.doom-meter__figure {
+  margin: var(--space-1) 0 0;
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.doom-meter__badge {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid currentColor;
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-spacing);
+}
+
+.doom-meter__badge--peril {
+  color: var(--status-critical);
+  box-shadow: var(--shadow-glow-critical);
+}
+
+.doom-meter__badge--stirring {
+  color: var(--status-urgent);
+}
+
+.doom-meter__track {
+  margin-top: var(--space-2);
+  height: var(--space-2);
+  background: var(--color-base);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.doom-meter__fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--status-pending), var(--color-primary), var(--status-critical));
+  box-shadow: var(--shadow-glow-orange);
+  transition: width 0.6s ease;
+}
+
+.doom-meter__captions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+  font-size: var(--label-size);
+  color: var(--color-text-muted);
+}
+
+.doom-meter__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+}
+
+.doom-meter__stat {
+  background: var(--color-panel-raised);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-2);
+  min-width: 0;
+}
+
+.doom-meter__stat dt {
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-spacing);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.doom-meter__stat dd {
+  margin: var(--space-1) 0 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* Reduced motion: no glow, no bar transition */
+@media (prefers-reduced-motion: reduce) {
+  .doom-meter__fill {
+    transition: none;
+    box-shadow: none;
+  }
+
+  .doom-meter__badge--peril {
+    box-shadow: none;
+  }
+}

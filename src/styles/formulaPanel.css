@@ -1,0 +1,91 @@
+/* Formula panel: tabs and selected formula card. */
+.formula-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-panel-lg);
+  background: var(--color-panel);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+}
+.formula-panel__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.formula-panel__title {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-spacing);
+  text-transform: uppercase;
+}
+.formula-panel__chip {
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-accent-orange);
+  border-radius: var(--radius-panel);
+  color: var(--color-accent-orange);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  white-space: nowrap;
+}
+.formula-panel__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.formula-panel__tab {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: var(--touch-target, 44px);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-panel);
+  background: var(--color-panel-raised);
+  color: var(--color-text-muted);
+  font-family: inherit;
+  cursor: pointer;
+}
+.formula-panel__tab:hover {
+  color: var(--color-text);
+}
+.formula-panel__tab:focus-visible {
+  outline: 2px solid var(--color-accent-orange);
+  outline-offset: 2px;
+}
+.formula-panel__tab--active {
+  border-color: var(--color-accent-orange);
+  color: var(--color-accent-orange);
+  box-shadow: var(--shadow-glow-orange);
+}
+.formula-panel__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-panel);
+  background: var(--color-panel-raised);
+  overflow-wrap: anywhere;
+}
+.formula-panel__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: var(--color-accent-orange);
+}
+.formula-panel__desc,
+.formula-panel__optimal {
+  margin: 0;
+}
+.formula-panel__optimal {
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,162 @@
+/* Haunted Cauldron page layout. Stacked below 1024px, two columns above. */
+.cauldron-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cauldron-page-gap);
+  width: 100%;
+  min-width: 0;
+  color: var(--color-text);
+  font-family: var(--font-ui);
+}
+
+/* The page takes the full content width, not just the Grimoire's first column */
+.app-shell__content>.cauldron-page {
+  grid-column: 1 / -1;
+}
+
+.cauldron-page__title {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 400;
+  line-height: 1.1;
+  text-shadow: var(--shadow-glow-orange);
+  overflow-wrap: anywhere;
+}
+
+.cauldron-page__title:focus-visible {
+  outline: 2px solid var(--color-accent-orange);
+  outline-offset: 4px;
+}
+
+.cauldron-page__header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.cauldron-page__header-row>* {
+  min-width: 0;
+}
+
+/* Casper's bubble takes the remaining row width and wraps below if needed. */
+.cauldron-page__header-row>.casper-alchemist {
+  flex: 1 1 280px;
+}
+
+.cauldron-page__sfx {
+  min-height: var(--touch-target);
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-panel);
+  color: var(--color-text);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-panel);
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cauldron-page__sfx--on {
+  border-color: var(--color-accent-orange);
+  background: var(--color-orange-soft);
+  box-shadow: var(--shadow-glow-orange);
+}
+
+.cauldron-page__sfx:focus-visible {
+  outline: 2px solid var(--color-accent-orange);
+  outline-offset: 2px;
+}
+
+.cauldron-page__mana {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1);
+  min-height: var(--touch-target);
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-purple-soft);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-glow-purple);
+}
+
+.cauldron-page__mana-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.cauldron-page__mana-label {
+  color: var(--color-text-muted);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-spacing);
+  text-transform: uppercase;
+}
+
+.cauldron-page__rank {
+  color: var(--color-accent-orange);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.cauldron-page__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cauldron-page-gap);
+}
+
+.cauldron-page__col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cauldron-page-gap);
+  min-width: 0;
+}
+
+.cauldron-page__scene-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--color-panel);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-panel-lg);
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+  overflow: visible;
+}
+
+.cauldron-page__scene-panel svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.cauldron-page__caption {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 1024px) {
+  .cauldron-page__columns {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .cauldron-page *,
+  .cauldron-page *::before,
+  .cauldron-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

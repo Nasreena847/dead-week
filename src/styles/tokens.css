@@ -1,0 +1,130 @@
+/* =========================================================
+   Dead Week — Design tokens (Grave Ledger redesign)
+   Single source of truth for colors, spacing, radii, shadows, fonts.
+   Contrast: --color-text on --color-base is about 17:1 (min 4.5:1).
+   ========================================================= */
+:root {
+   /* Colors */
+   --color-base: #0b0720;
+   /* indigo/black page background */
+   --color-surface: #2a1450;
+   /* purple surface */
+   --color-surface-raised: #3a1d6e;
+   /* elevated purple */
+   --color-primary: #ff7a1a;
+   /* pumpkin */
+   --color-primary-hover: #ff8f3d;
+   --color-text: #f4f1ff;
+   /* moon white */
+   --color-text-muted: #b5a8d6;
+   /* muted lavender, about 8:1 on base */
+   --color-danger: #ff5c5c;
+   --color-border: #4a2c7a;
+   --color-on-primary: #1a0a00;
+   /* dark text on pumpkin fill */
+
+   /* Radii */
+   --radius-sm: 4px;
+   --radius-md: 8px;
+   --radius-arch: 50% 50% 8px 8px / 20% 20% 8px 8px;
+
+   /* Spacing: multiples of 8px, 8 to 128 */
+   --space-1: 8px;
+   --space-2: 16px;
+   --space-3: 24px;
+   --space-4: 32px;
+   --space-5: 40px;
+   --space-6: 48px;
+   --space-7: 56px;
+   --space-8: 64px;
+   --space-9: 72px;
+   --space-10: 80px;
+   --space-11: 88px;
+   --space-12: 96px;
+   --space-13: 104px;
+   --space-14: 112px;
+   --space-15: 120px;
+   --space-16: 128px;
+
+   /* Shadows and glows */
+   --shadow-glow-primary: 0 0 12px rgba(255, 122, 26, 0.6);
+   --shadow-glow-primary-strong: 0 0 20px rgba(255, 122, 26, 0.9);
+   --shadow-glow-purple: 0 0 14px rgba(160, 120, 255, 0.45);
+   --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.7);
+   --shadow-glow-critical: 0 0 12px rgba(255, 77, 77, 0.6);
+   --shadow-moon-soft: 0 0 10px var(--color-moon-glow);
+   --shadow-moon-strong: 0 0 24px var(--color-moon-glow);
+
+   /* Grimoire dashboard: near-black purple, panels, borders, accent */
+   --color-bg-deep: #0c0a12;
+   /* near-black purple page background */
+   --color-panel: #14121b;
+   /* panel fill */
+   --color-panel-raised: #1b1825;
+   --color-border-subtle: #2a2538;
+   /* subtle panel border */
+   --color-accent-orange: #ff7a1a;
+   /* orange primary accent */
+   --color-accent-orange-hover: #ff8f3d;
+   --shadow-glow-orange: 0 0 12px rgba(255, 122, 26, 0.55);
+   --shadow-glow-orange-strong: 0 0 20px rgba(255, 122, 26, 0.85);
+
+   /* Status colors (each distinct) */
+   --status-exorcised: #4ade80;
+   /* green */
+   --status-urgent: #fbbf24;
+   /* amber */
+   --status-pending: #a78bfa;
+   /* lavender */
+   --status-critical: #ff4d4d;
+   /* red */
+
+   /* Panel radii: 16px to 20px */
+   --radius-panel: 16px;
+   --radius-panel-lg: 20px;
+
+   /* Small uppercase label style */
+   --label-size: 0.75rem;
+   --label-spacing: 0.08em;
+   --label-weight: 600;
+
+   /* Fonts */
+   --font-display: 'Creepster', fantasy;
+   --font-ui: 'Space Grotesk', system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+   --font-hand: 'Caveat', cursive;
+
+   /* Cauldron page */
+   --color-orange-soft: rgba(255, 122, 26, 0.14);
+   --color-purple-soft: rgba(160, 120, 255, 0.12);
+   --cauldron-page-gap: var(--space-3);
+   /* Layout */
+   --max-width-app: 1100px;
+   --touch-target: 44px;
+
+   /* ---------------------------------------------------------
+     Legacy aliases: still read by stylesheets not yet migrated
+     (App.css, wisp.css, tombstone.css, atmosphere.css).
+     Remove as those files move to the tokens above.
+     --------------------------------------------------------- */
+   --color-bg: var(--color-base);
+   --color-surface-2: var(--color-surface-raised);
+   --color-accent: var(--color-primary);
+   --color-accent-2: #7fff00;
+   --color-error: var(--color-danger);
+   --font-body: var(--font-ui);
+   --shadow-surface: var(--shadow-card);
+   --glow-accent: var(--shadow-glow-primary);
+   --glow-accent-2: 0 0 8px rgba(127, 255, 0, 0.5);
+   --max-width-form: 480px;
+
+   --color-sky-top: #050510;
+   --color-sky-mid: #0d0622;
+   --color-ground: #0a0614;
+   --color-moon: #fff8dc;
+   --color-moon-glow: rgba(255, 248, 220, 0.25);
+
+   --curse-calm: #7b68ee;
+   --curse-flickering: #ff6b35;
+   --curse-cracked: #e84040;
+   --curse-haunted: #cc0000;
+}

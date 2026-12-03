@@ -1,0 +1,238 @@
+/* Cauldron scene: SVG styling and keyframes.
+   Static styles are the still frame (flames, bubbles, steam, embers all visible).
+   Every animation lives under .cauldron-scene--live, which the component omits
+   under reduced motion. */
+
+.cauldron-scene {
+  /* Tone variables, overridden per heat tone below. Intensity vars are set inline. */
+  --scene-glow: var(--color-accent-orange);
+  --scene-flame-outer: var(--color-accent-orange);
+  --scene-flame-mid: var(--status-urgent);
+  --scene-flame-inner: #ffe9a8;
+  --scene-flame-core: #ffffff;
+  --scene-brew-hi: var(--status-urgent);
+  --scene-brew-lo: var(--color-accent-orange);
+  --scene-bubble: #ffd9a0;
+  --scene-steam: #ffe3c2;
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+.cauldron-scene--cool {
+  --scene-glow: var(--status-pending);
+  --scene-flame-outer: var(--status-pending);
+  --scene-flame-mid: var(--status-exorcised);
+  --scene-flame-inner: #d9fff0;
+  --scene-brew-hi: var(--status-exorcised);
+  --scene-brew-lo: var(--status-pending);
+  --scene-bubble: #c8ffe3;
+  --scene-steam: #d6cdf5;
+}
+
+.cauldron-scene--red {
+  --scene-glow: var(--status-critical);
+  --scene-flame-outer: var(--status-critical);
+  --scene-flame-mid: var(--color-accent-orange);
+  --scene-flame-inner: #ffd27a;
+  --scene-brew-hi: var(--color-accent-orange);
+  --scene-brew-lo: var(--status-critical);
+  --scene-bubble: #ffb3a0;
+  --scene-steam: #ffc2b0;
+}
+
+.cauldron-scene__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Visually hidden text alternative */
+.cauldron-scene__caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Gradient stops ---- */
+.cs-stop-glow { stop-color: var(--scene-glow); }
+.cs-stop-brew-hi { stop-color: var(--scene-brew-hi); }
+.cs-stop-brew-lo { stop-color: var(--scene-brew-lo); }
+.cs-stop-iron-edge { stop-color: #0a0810; }
+.cs-stop-iron-mid { stop-color: #25212f; }
+
+/* ---- Static shapes ---- */
+.cs-crosshair circle,
+.cs-crosshair path {
+  fill: none;
+  stroke: var(--scene-glow);
+  stroke-width: 1.5;
+  opacity: 0.7;
+}
+.cs-crosshair circle:last-of-type { fill: var(--scene-glow); }
+
+.cs-ground { opacity: 0.8; }
+
+.cs-flame { transform-box: view-box; }
+.cs-fire { transform: scale(var(--flame-scale)); transform-origin: 160px 266px; }
+.cs-flame--outer { fill: var(--scene-flame-outer); opacity: 0.85; transform-origin: 160px 266px; }
+.cs-flame--mid { fill: var(--scene-flame-mid); opacity: 0.92; transform-origin: 160px 266px; }
+.cs-flame--inner { fill: var(--scene-flame-inner); transform-origin: 160px 266px; }
+.cs-flame--core { fill: var(--scene-flame-core); opacity: 0.9; transform-origin: 160px 266px; }
+
+.cs-ember { fill: var(--scene-flame-mid); opacity: 0.85; }
+
+.cs-iron { fill: var(--color-bg-deep); }
+.cs-pot { stroke: var(--color-border-subtle); stroke-width: 1.5; }
+.cs-pot-shine { fill: none; stroke: var(--color-panel-raised); stroke-width: 3; stroke-linecap: round; opacity: 0.8; }
+.cs-rim { fill: var(--color-bg-deep); stroke: var(--color-border-subtle); stroke-width: 3; }
+.cs-brew { filter: drop-shadow(0 0 6px var(--scene-glow)); }
+.cs-brew-shine { fill: #ffffff; opacity: 0.25; }
+
+.cs-bubble { fill: var(--scene-bubble); opacity: 0.8; stroke: var(--scene-brew-hi); stroke-width: 0.75; }
+.cs-splash { fill: var(--scene-brew-hi); opacity: 0.8; }
+.cs-wisp {
+  fill: none;
+  stroke: var(--scene-steam);
+  stroke-width: 5;
+  stroke-linecap: round;
+  opacity: 0.3;
+}
+
+.cs-ladle-handle { stroke: #8a5a2b; stroke-width: 6; stroke-linecap: round; fill: none; }
+.cs-ladle-bowl { fill: #6b4220; stroke: #3b230f; stroke-width: 1.5; }
+.cs-ladle { transform-origin: 262px 30px; }
+
+.cs-burst-drop { fill: var(--scene-brew-hi); opacity: 0; }
+
+/* ---- Animations (live only) ---- */
+.cauldron-scene--live .cs-ground {
+  animation: cs-glow-pulse calc(2.4s / var(--intensity)) ease-in-out infinite;
+  transform-origin: 160px 276px;
+}
+
+.cauldron-scene--live .cs-flame--outer { animation: cs-flicker calc(0.9s / var(--intensity)) ease-in-out infinite; }
+.cauldron-scene--live .cs-flame--mid { animation: cs-flicker-b calc(0.65s / var(--intensity)) ease-in-out infinite; }
+.cauldron-scene--live .cs-flame--inner { animation: cs-flicker calc(0.5s / var(--intensity)) ease-in-out infinite reverse; }
+.cauldron-scene--live .cs-flame--core { animation: cs-flicker-b calc(0.38s / var(--intensity)) ease-in-out infinite; }
+
+.cauldron-scene--live .cs-ember {
+  animation: cs-ember-rise var(--dur) ease-out var(--delay) infinite;
+}
+
+.cauldron-scene--live .cs-brew { animation: cs-brew-pulse calc(2s / var(--intensity)) ease-in-out infinite; }
+
+.cauldron-scene--live .cs-bubble {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cs-bubble-pop calc(var(--dur) / var(--intensity)) ease-in var(--delay) infinite;
+}
+
+.cauldron-scene--live .cs-splash {
+  animation: cs-splash-arc calc(var(--dur) / var(--intensity)) ease-out var(--delay) infinite;
+}
+
+.cauldron-scene--live .cs-wisp {
+  animation: cs-steam-rise var(--dur) ease-out var(--delay) infinite;
+}
+
+.cauldron-scene--live .cs-ladle {
+  animation: cs-ladle-sway 3.2s ease-in-out infinite;
+}
+.cauldron-scene--live .cs-ladle--stir {
+  animation: cs-ladle-stir 0.9s ease-in-out 1, cs-ladle-sway 3.2s ease-in-out 0.9s infinite;
+}
+
+.cauldron-scene--live .cs-burst-drop {
+  animation: cs-burst 0.8s ease-out 1 forwards;
+}
+
+@keyframes cs-glow-pulse {
+  0%, 100% { opacity: 0.6; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes cs-flicker {
+  0%, 100% { transform: scale(1, 1) skewX(0deg); }
+  25% { transform: scale(0.96, 1.08) skewX(-3deg); }
+  50% { transform: scale(1.04, 0.94) skewX(2deg); }
+  75% { transform: scale(0.98, 1.1) skewX(3deg); }
+}
+
+@keyframes cs-flicker-b {
+  0%, 100% { transform: scale(1, 1) skewX(0deg); }
+  30% { transform: scale(1.05, 1.1) skewX(4deg); }
+  60% { transform: scale(0.93, 0.92) skewX(-4deg); }
+}
+
+@keyframes cs-ember-rise {
+  0% { transform: translate(0, 0) scale(1); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translate(var(--dx), -150px) scale(0.2); opacity: 0; }
+}
+
+@keyframes cs-brew-pulse {
+  0%, 100% { opacity: 0.9; }
+  50% { opacity: 1; }
+}
+
+/* Rises from below the surface, swells, then pops (scale up and fade). */
+@keyframes cs-bubble-pop {
+  0% { transform: translateY(8px) scale(0.3); opacity: 0; }
+  20% { opacity: 0.9; }
+  75% { transform: translateY(-4px) scale(1); opacity: 0.9; }
+  90% { transform: translateY(-6px) scale(1.5); opacity: 0.4; }
+  100% { transform: translateY(-6px) scale(1.9); opacity: 0; }
+}
+
+@keyframes cs-splash-arc {
+  0% { transform: translate(0, 0); opacity: 0; }
+  15% { opacity: 1; }
+  45% { transform: translate(calc(var(--dx) * 0.6), var(--dy)); opacity: 1; }
+  100% { transform: translate(var(--dx), 4px); opacity: 0; }
+}
+
+@keyframes cs-steam-rise {
+  0% { transform: translateY(18px) scaleX(0.8); opacity: 0; }
+  25% { opacity: 0.4; }
+  100% { transform: translateY(-26px) scaleX(1.3); opacity: 0; }
+}
+
+@keyframes cs-ladle-sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+@keyframes cs-ladle-stir {
+  0% { transform: rotate(0deg) translateX(0); }
+  25% { transform: rotate(-9deg) translateX(-8px); }
+  50% { transform: rotate(7deg) translateX(8px); }
+  75% { transform: rotate(-6deg) translateX(-5px); }
+  100% { transform: rotate(0deg) translateX(0); }
+}
+
+@keyframes cs-burst {
+  0% { transform: translate(0, 0); opacity: 0; }
+  15% { opacity: 1; }
+  45% { transform: translate(calc(var(--dx) * 0.6), var(--dy)); opacity: 1; }
+  100% { transform: translate(var(--dx), 6px); opacity: 0; }
+}
+
+/* Reduced motion: still frame. Elements keep their static, visible styling. */
+@media (prefers-reduced-motion: reduce) {
+  .cauldron-scene,
+  .cauldron-scene *,
+  .cauldron-scene *::before,
+  .cauldron-scene *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

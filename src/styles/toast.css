@@ -1,0 +1,82 @@
+/* Toast region: bottom-right on desktop, bottom-center on mobile.
+   Never bottom-left (Wisp lives there). Container ignores clicks. */
+.toast-region {
+  position: fixed;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-width: min(360px, calc(100vw - var(--space-4)));
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .toast-region {
+    right: 50%;
+    transform: translateX(50%);
+    width: calc(100vw - var(--space-4));
+    /* sit above the Wisp dock instead of covering it */
+    bottom: var(--wisp-dock-space, var(--space-2));
+  }
+}
+
+.toast {
+  --toast-accent: var(--status-pending);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-2);
+  background: var(--color-panel);
+  color: var(--color-text);
+  border: 1px solid var(--color-border-subtle);
+  border-left: 4px solid var(--toast-accent);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+  font-family: var(--font-ui);
+  pointer-events: auto;
+  animation: toast-in 200ms ease-out;
+}
+
+.toast--info { --toast-accent: var(--status-pending); }
+.toast--success { --toast-accent: var(--status-exorcised); }
+.toast--error { --toast-accent: var(--status-critical); }
+
+.toast__message {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.toast__dismiss {
+  flex: none;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--color-text-muted);
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.toast__dismiss:hover { color: var(--color-text); }
+
+.toast__dismiss:focus-visible {
+  outline: 2px solid var(--color-accent-orange);
+  outline-offset: 2px;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast { animation: none; }
+}

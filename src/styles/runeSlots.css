@@ -1,0 +1,138 @@
+/* RuneSlots: three reagent vessels with a purge button. Tokens only. */
+.rune-slots {
+  background: var(--color-panel);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-panel);
+  padding: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.rune-slots__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+
+.rune-slots__title {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-spacing);
+  font-weight: var(--label-weight);
+  color: var(--color-text-muted);
+}
+
+.rune-slots__purge {
+  min-height: var(--touch-target);
+  min-width: var(--touch-target);
+  padding: 0 var(--space-2);
+  font-family: var(--font-ui);
+  color: var(--color-text);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.rune-slots__purge:hover:not(:disabled) {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.rune-slots__purge:focus-visible,
+.rune-slots__remove:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.rune-slots__purge:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.rune-slots__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
+  gap: var(--space-1);
+}
+
+.rune-slots__slot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  min-height: var(--touch-target);
+  padding: var(--space-1);
+  background: var(--color-panel-raised);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.rune-slots__slot--filled {
+  border-style: solid;
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-glow-orange);
+}
+
+.rune-slots__label {
+  font-family: var(--font-ui);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-spacing);
+  font-weight: var(--label-weight);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.rune-slots__empty,
+.rune-slots__filled {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  min-height: var(--touch-target);
+  min-width: 0;
+}
+
+.rune-slots__empty {
+  justify-content: flex-start;
+  color: var(--color-text-muted);
+}
+
+.rune-slots__glyph {
+  font-size: 1.5rem;
+  color: var(--color-border);
+}
+
+.rune-slots__name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font-ui);
+  color: var(--color-text);
+}
+
+.rune-slots__remove {
+  flex: 0 0 auto;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  color: var(--color-text);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.rune-slots__remove:hover {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}

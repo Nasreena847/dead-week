@@ -1,0 +1,162 @@
+/* =========================================================
+   Arcane Feats panel (Grimoire dashboard)
+   Requirements: 8.1, 8.2, 8.7, 13.3
+   ========================================================= */
+.feats {
+  background: var(--color-panel);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-panel-lg);
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.feats__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+.feats__title {
+  margin: 0;
+  line-height: 1.25;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--color-text);
+}
+.feats__summary {
+  margin: 0;
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-spacing);
+  text-transform: uppercase;
+  color: var(--color-accent-orange);
+}
+.feats__scroll {
+  border-radius: var(--radius-md);
+}
+.feats__scroll:focus-visible {
+  outline: 2px solid var(--color-accent-orange);
+  outline-offset: 2px;
+}
+@media (min-width: 1024px) {
+  .feats__scroll {
+    max-height: 480px;
+    overflow-y: auto;
+    padding-right: var(--space-1);
+  }
+}
+.feats__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.feat {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  padding: var(--space-2);
+  background: var(--color-panel-raised);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-panel);
+}
+.feat__icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  background: var(--color-bg-deep);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+}
+.feat__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.feat__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+.feat__name {
+  flex: 1 1 8ch;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  font-weight: 600;
+  color: var(--color-text);
+}
+.feat__tag {
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-spacing);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0 6px;
+}
+.feat__value {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+.feat__desc {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+.feat__bar {
+  height: 6px;
+  margin-top: 4px;
+  background: var(--color-bg-deep);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.feat__fill {
+  height: 100%;
+  background: var(--color-accent-orange);
+  border-radius: 999px;
+  box-shadow: var(--shadow-glow-orange);
+  transition: width 0.4s ease;
+}
+
+/* Locked: dimmed, no glow */
+.feat--locked .feat__icon,
+.feat--locked .feat__name {
+  opacity: 0.6;
+}
+.feat--locked .feat__fill {
+  box-shadow: none;
+}
+
+/* Unlocked: orange glow */
+.feat--unlocked {
+  border-color: var(--color-accent-orange);
+  box-shadow: var(--shadow-glow-orange);
+}
+.feat--unlocked .feat__icon {
+  color: var(--color-accent-orange);
+  border-color: var(--color-accent-orange);
+}
+.feat--unlocked .feat__value {
+  color: var(--color-accent-orange);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feat__fill {
+    transition: none;
+  }
+}

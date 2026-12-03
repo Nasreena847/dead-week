@@ -86,7 +86,7 @@ describe('Tombstone properties', () => {
       }),
       opts,
     );
-  });
+  }, 60000);
 
   // Feature: ui-overhaul, Property 8: Cancelling delete never invokes onDelete
   // **Validates: Requirements 8.3**

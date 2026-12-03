@@ -1,0 +1,61 @@
+/* Crow of Focus card (Tombstones page). Tokens only. */
+.crow-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--color-panel);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+}
+
+.crow-card__title {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.5rem;
+  color: var(--color-text);
+}
+
+.crow-card__aura {
+  margin: 0;
+  font-family: var(--font-ui);
+  color: var(--color-accent-orange);
+  font-weight: var(--label-weight);
+}
+
+.crow-card__button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  padding: var(--space-1);
+  color: var(--color-accent-orange);
+  background: var(--color-panel-raised);
+  border: 1px solid var(--color-accent-orange);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  box-shadow: var(--shadow-glow-orange);
+  transition: box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.crow-card__button:hover {
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-glow-orange-strong);
+}
+
+.crow-card__button:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+/* Reduced motion: drop transitions */
+@media (prefers-reduced-motion: reduce) {
+  .crow-card__button {
+    transition: none;
+  }
+}

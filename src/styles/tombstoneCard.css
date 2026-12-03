@@ -1,0 +1,301 @@
+/* Tombstone card (Tombstones page). Colors/spacing from tokens.css. */
+.tomb-card {
+  --state-color: var(--status-pending);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: 0 0 var(--space-2);
+  background: var(--color-panel);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  color: var(--color-text);
+  font-family: var(--font-ui);
+}
+
+.tomb-card[data-state='critical'] {
+  --state-color: var(--status-critical);
+}
+
+.tomb-card[data-state='grim-hazard'] {
+  --state-color: var(--status-pending);
+}
+
+.tomb-card[data-state='restless'] {
+  --state-color: var(--status-urgent);
+}
+
+.tomb-card[data-state='haunted'] {
+  --state-color: var(--color-accent-orange);
+}
+
+.tomb-card> :not(.tomb-card__strip):not(.tomb-card__banner) {
+  margin-inline: var(--space-2);
+}
+
+/* Status strip: dark text on state color keeps contrast above 4.5:1 */
+.tomb-card__strip {
+  padding: var(--space-1) var(--space-2);
+  background: var(--state-color);
+  color: var(--color-bg-deep);
+  font-size: var(--label-size);
+  font-weight: 700;
+  letter-spacing: var(--label-spacing);
+  overflow-wrap: anywhere;
+}
+
+.tomb-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.tomb-card__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border-radius: 50%;
+  border: 2px solid var(--state-color);
+  background: var(--color-panel-raised);
+  filter: drop-shadow(0 0 6px var(--state-color));
+  font-size: 1.25rem;
+}
+
+.tomb-card__titles {
+  min-width: 0;
+}
+
+.tomb-card__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.4rem;
+  line-height: 1.15;
+  /* Long names wrap instead of overlapping neighbors */
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.tomb-card__subtitle {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+/* Banner: night scene tinted by the card's state color (no raw colors) */
+.tomb-card__banner {
+  position: relative;
+  min-height: 112px;
+  background: linear-gradient(180deg,
+      color-mix(in srgb, var(--state-color) 35%, var(--color-bg-deep)) 0%,
+      var(--color-bg-deep) 100%);
+  overflow: hidden;
+}
+
+/* Per-subject hue (demo data via --banner-hue, degrees): a decorative tint layer
+   rotated around the color wheel. Sits under the moon, hills and chip. */
+.tomb-card__banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--status-pending) 0%, transparent 100%);
+  opacity: 0.45;
+  filter: hue-rotate(calc(var(--banner-hue, 0) * 1deg));
+  pointer-events: none;
+}
+
+.tomb-card__moon {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-3);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-moon);
+  box-shadow: var(--shadow-moon-soft);
+  animation: tomb-card-glow 3s ease-in-out infinite alternate;
+}
+
+.tomb-card__hills {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 40%;
+  background: color-mix(in srgb, var(--state-color) 12%, var(--color-bg-deep));
+  clip-path: polygon(0 60%, 20% 30%, 40% 55%, 62% 20%, 82% 50%, 100% 30%, 100% 100%, 0 100%);
+}
+
+.tomb-card__chip {
+  position: absolute;
+  left: var(--space-1);
+  bottom: var(--space-1);
+  max-width: calc(100% - var(--space-2));
+  padding: var(--space-1);
+  border-radius: var(--radius-panel);
+  background: var(--color-bg-deep);
+  border: 1px solid var(--state-color);
+  color: var(--color-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+@keyframes tomb-card-glow {
+  from {
+    box-shadow: var(--shadow-moon-soft);
+  }
+
+  to {
+    box-shadow: var(--shadow-moon-strong);
+  }
+}
+
+.tomb-card__label {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-spacing);
+  text-transform: uppercase;
+}
+
+.tomb-card__progress-head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-1);
+  margin-bottom: var(--space-1);
+}
+
+.tomb-card__count {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.tomb-card__bar {
+  height: 8px;
+  border-radius: var(--radius-sm);
+  background: var(--color-panel-raised);
+  overflow: hidden;
+}
+
+.tomb-card__bar-fill {
+  height: 100%;
+  background: var(--state-color);
+  filter: drop-shadow(0 0 4px var(--state-color));
+  transition: width 0.4s ease;
+}
+
+.tomb-card__rite {
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-panel-raised);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.tomb-card__rite-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+}
+
+.tomb-card__rite-name {
+  margin: 0;
+  flex: 1 1 8ch;
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.tomb-card__xp {
+  flex: none;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-panel);
+  background: var(--color-bg-deep);
+  border: 1px solid var(--color-accent-orange);
+  color: var(--color-accent-orange);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.tomb-card__action,
+.tomb-card__mini {
+  min-height: var(--touch-target);
+  min-width: var(--touch-target);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: var(--radius-md);
+}
+
+.tomb-card__action {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border: 0;
+  padding: 0 var(--space-2);
+  box-shadow: var(--shadow-glow-orange);
+}
+
+.tomb-card__action:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+/* Grim hazard cards get a purple action button (dark text, high contrast) */
+.tomb-card[data-state='grim-hazard'] .tomb-card__action {
+  background: var(--status-pending);
+  color: var(--color-bg-deep);
+  box-shadow: var(--shadow-glow-purple);
+}
+
+.tomb-card[data-state='grim-hazard'] .tomb-card__action:hover:not(:disabled) {
+  background: var(--color-text);
+}
+
+.tomb-card__action:disabled {
+  background: var(--color-panel-raised);
+  color: var(--color-text-muted);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.tomb-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.tomb-card__mini {
+  flex: 1 1 120px;
+  padding: 0 var(--space-1);
+  background: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  font-size: 0.8rem;
+}
+
+.tomb-card__mini:hover {
+  border-color: var(--color-accent-orange);
+}
+
+.tomb-card__action:focus-visible,
+.tomb-card__mini:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tomb-card__moon {
+    animation: none;
+  }
+
+  .tomb-card__bar-fill {
+    transition: none;
+  }
+}

@@ -1,27 +1,60 @@
 /* ==========================================================================
-   Wisp mascot: layer, dock, wander, bob, spin, speech bubble, reduced motion
-   Every moving part animates `transform` only (no layout work).
+   Wisp mascot: a chunky game-style companion fixed at the bottom-left.
+   Floats and bobs, blinks, reacts to mood. Motion uses transform/opacity only.
    ========================================================================== */
 
-/* --- Layer: covers the viewport but never eats clicks (2.4, 2.5) --------- */
-.wisp-layer {
-  --wisp-start-x: 4vw;
-  --wisp-start-y: 55vh;
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  /* above content (1), below the storage error banner (100) */
-  pointer-events: none;
-  overflow: hidden;
-  /* dock offsets can never cause horizontal scroll */
+/* --- Dock space: layout contract for AppShell -------------------------------
+   --wisp-dock-space is the vertical room the fixed companion occupies at the
+   bottom of the viewport. AppShell must apply it as bottom padding on the
+   scrolling content region (padding-bottom: var(--wisp-dock-space)) so the
+   last content row can always scroll clear of Wisp.
+   Mobile: 64px body + 8px offset + 16px breathing room.
+   Desktop (1024px+): 90px body + 16px offset + 14px breathing room. */
+:root {
+  --wisp-dock-space: var(--space-11);
+  /* Matches the permanent sidebar width so Wisp sits beside it, not on it */
+  --wisp-sidebar-width: 260px;
 }
 
-/* --- Body: the only clickable part, at least a 44px touch target ---------- */
+@media (min-width: 1024px) {
+  :root {
+    --wisp-dock-space: var(--space-15);
+  }
+}
+
+/* --- Layer: covers the viewport but never eats clicks -------------------- */
+.wisp-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  /* Above content and sticky bars (10, 20). Below the sidebar drawer (50),
+     the Add Subject drawer / modal and error banner (100), and toasts. */
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* --- Dock: bottom-left corner. Compact on phones ------------------------- */
+.wisp-dock {
+  position: absolute;
+  left: var(--space-1);
+  bottom: var(--space-1);
+}
+
+/* Desktop: start after the permanent sidebar so Wisp never covers it. Bottom
+   space under content is reserved through --wisp-dock-space. */
+@media (min-width: 1024px) {
+  .wisp-dock {
+    left: calc(var(--wisp-sidebar-width) + var(--space-2));
+    bottom: var(--space-2);
+  }
+}
+
+/* --- Body: the only clickable part, at least a 44px touch target --------- */
 .wisp-body {
   pointer-events: auto;
   display: block;
-  width: 64px;
-  height: 72px;
+  width: 80px;
+  height: 90px;
   min-width: 44px;
   min-height: 44px;
   padding: 0;
@@ -30,7 +63,15 @@
   border: none;
   border-radius: 50%;
   cursor: pointer;
-  filter: drop-shadow(0 0 10px rgba(200, 170, 255, 0.55));
+  /* Glowing outline */
+  filter: drop-shadow(0 0 4px rgba(214, 190, 255, 0.95)) drop-shadow(0 0 12px rgba(160, 120, 255, 0.7));
+}
+
+@media (max-width: 599px) {
+  .wisp-body {
+    width: 56px;
+    height: 64px;
+  }
 }
 
 .wisp-body:focus-visible {
@@ -44,119 +85,251 @@
   height: 100%;
 }
 
-/* --- Dock: holds Wisp's resting point; moves between start and home ------- */
-.wisp-dock {
-  position: absolute;
-  top: 0;
-  left: 0;
-  transform: translate(var(--wisp-start-x), var(--wisp-start-y));
-  transition: transform 1.2s ease-in-out;
-}
-
-/* Docked: rest centered near the header (greeting). */
-.wisp-layer--docked .wisp-dock {
-  transform: translate(calc(50vw - 32px), var(--space-4));
-}
-
-/* --- Wander: offsets are relative to the dock, so 0% = no offset ---------- */
-.wisp-wander {
-  animation: wisp-wander 45s ease-in-out infinite;
-}
-
-.wisp-layer--docked .wisp-wander {
-  animation: none;
-}
-
-/* Speaking: freeze in place so the bubble tail keeps pointing at Wisp. */
-.wisp-layer--speaking .wisp-wander {
-  animation-play-state: paused;
-}
-
-/* Tilt follows the direction of the current leg: positive when moving right,
-   negative when moving left. Tilt is held through each leg and flips quickly
-   at the turning points. All waypoints stay inside the viewport. */
-@keyframes wisp-wander {
-  0% {
-    transform: translate(0, 0) rotate(6deg);
-  }
-
-  22% {
-    transform: translate(calc(70vw - 80px), -30vh) rotate(6deg);
-  }
-
-  25% {
-    transform: translate(calc(75vw - 80px), -30vh) rotate(-6deg);
-  }
-
-  47% {
-    transform: translate(40vw, 12vh) rotate(-6deg);
-  }
-
-  50% {
-    transform: translate(40vw, 12vh) rotate(-6deg);
-  }
-
-  72% {
-    transform: translate(-2vw, -35vh) rotate(-6deg);
-  }
-
-  75% {
-    transform: translate(-2vw, -35vh) rotate(6deg);
-  }
-
-  100% {
-    transform: translate(0, 0) rotate(6deg);
-  }
-}
-
-/* --- Bob and spin (on the keyed wrapper) ---------------------------------- */
+/* --- Float and bob (on the keyed wrapper) --------------------------------- */
 .wisp-spin {
-  animation: wisp-bob 3s ease-in-out infinite alternate;
+  animation: wisp-bob 2.6s ease-in-out infinite alternate;
 }
 
-/* Keyed remount replays this each time spinId changes. */
+/* Keyed remount replays this hop each time spinId changes (checked topic, click). */
 .wisp-spin.is-spinning {
-  animation: wisp-spin-once 0.7s ease-in-out;
+  animation: wisp-hop 0.7s ease-out;
 }
 
 @keyframes wisp-bob {
   from {
-    transform: translateY(-6px);
+    transform: translateY(-5px);
   }
 
   to {
-    transform: translateY(6px);
+    transform: translateY(5px);
   }
 }
 
-@keyframes wisp-spin-once {
-  from {
-    transform: rotate(0deg) scale(1);
+@keyframes wisp-hop {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+
+  20% {
+    transform: translateY(0) scale(1.12, 0.88);
   }
 
   50% {
-    transform: rotate(180deg) scale(1.15);
+    transform: translateY(-22px) scale(0.92, 1.1);
   }
 
-  to {
-    transform: rotate(360deg) scale(1);
+  80% {
+    transform: translateY(0) scale(1.1, 0.9);
+  }
+
+  100% {
+    transform: translateY(0) scale(1, 1);
   }
 }
 
-/* --- Speech bubble: fixed, placed by JS; dark text on light (>= 4.5:1) ---- */
+/* --- Mood reactions ------------------------------------------------------- */
+.wisp-mood {
+  transform-origin: 50% 90%;
+}
+
+/* Happy: small continuous bounce */
+.wisp-layer[data-mood='happy'] .wisp-mood {
+  animation: wisp-happy 0.6s ease-in-out 3;
+}
+
+/* Worried (curse above 75): nervous shake */
+.wisp-layer[data-mood='worried'] .wisp-mood {
+  animation: wisp-shake 0.5s ease-in-out infinite;
+}
+
+@keyframes wisp-happy {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(-4deg);
+  }
+}
+
+@keyframes wisp-shake {
+
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+
+  25% {
+    transform: translateX(-2px) rotate(-2deg);
+  }
+
+  75% {
+    transform: translateX(2px) rotate(2deg);
+  }
+}
+
+/* --- Blink and arm wave (SVG parts) --------------------------------------- */
+.wisp-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wisp-blink 4.5s infinite;
+}
+
+@keyframes wisp-blink {
+
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+.wisp-arm {
+  transform-box: fill-box;
+  transform-origin: 50% 20%;
+  animation: wisp-arm 2.6s ease-in-out infinite alternate;
+}
+
+.wisp-arm--right {
+  animation-delay: -1.3s;
+}
+
+@keyframes wisp-arm {
+  from {
+    transform: rotate(-12deg);
+  }
+
+  to {
+    transform: rotate(12deg);
+  }
+}
+
+/* --- Sweat drop, flame and sparkles --------------------------------------- */
+.wisp-sweat {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: wisp-sweat 1.2s ease-in infinite;
+}
+
+@keyframes wisp-sweat {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+}
+
+.wisp-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: wisp-flame 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes wisp-flame {
+  from {
+    transform: scale(1, 1);
+  }
+
+  to {
+    transform: scale(0.9, 1.12);
+  }
+}
+
+.wisp-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wisp-twinkle 2.2s ease-in-out infinite;
+}
+
+@keyframes wisp-twinkle {
+
+  0%,
+  100% {
+    transform: scale(0.5);
+    opacity: 0.4;
+  }
+
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+/* Glow pulse on the whole body */
+.wisp-body {
+  animation: wisp-glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes wisp-glow {
+  from {
+    filter: drop-shadow(0 0 4px rgba(214, 190, 255, 0.9)) drop-shadow(0 0 10px rgba(160, 120, 255, 0.55));
+  }
+
+  to {
+    filter: drop-shadow(0 0 6px rgba(240, 225, 255, 1)) drop-shadow(0 0 18px rgba(160, 120, 255, 0.85));
+  }
+}
+
+/* --- XP pop-up: floating "+10 XP" arcade text ------------------------------ */
+.wisp-xp {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: #ffd84a;
+  text-shadow: 2px 2px 0 #7a3b00, 0 0 12px rgba(255, 216, 74, 0.9);
+  pointer-events: none;
+  animation: wisp-xp-float 1.5s ease-out both;
+}
+
+@keyframes wisp-xp-float {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.6);
+  }
+
+  15% {
+    opacity: 1;
+    transform: translate(-50%, -14px) scale(1.2);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -64px) scale(1);
+  }
+}
+
+/* --- Speech bubble: arcade style. Dark text on light (>= 4.5:1) ----------- */
 .wisp-bubble {
   position: fixed;
   box-sizing: border-box;
   max-width: min(260px, calc(100vw - 16px));
-  /* stays on screen at 360px */
-  padding: var(--space-2) var(--space-3);
+  /* stays on screen at 320px */
+  padding: var(--space-1) var(--space-2);
   background: #f1e9ff;
   color: #1a0d2e;
-  border-radius: 12px;
-  font-family: var(--font-body);
+  border: 3px solid #1a0d2e;
+  border-radius: 16px;
+  font-family: ui-monospace, 'Courier New', monospace;
+  /* pixel-ish accent */
+  font-weight: 700;
   font-size: 0.95rem;
   line-height: 1.4;
-  box-shadow: 0 0 14px rgba(160, 120, 255, 0.55), var(--shadow-surface);
+  /* Hard offset shadow gives the arcade look, plus a soft glow */
+  box-shadow: 4px 4px 0 var(--color-primary), 0 0 14px rgba(160, 120, 255, 0.55);
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
@@ -183,33 +356,39 @@
   border-right: 8px solid transparent;
 }
 
-/* Bubble above Wisp: tail on the bottom edge pointing down. */
 .wisp-bubble[data-side='above']::after {
   top: 100%;
-  border-top: 10px solid #f1e9ff;
+  border-top: 10px solid #1a0d2e;
 }
 
-/* Bubble below Wisp: tail on the top edge pointing up. */
 .wisp-bubble[data-side='below']::after {
   bottom: 100%;
-  border-bottom: 10px solid #f1e9ff;
+  border-bottom: 10px solid #1a0d2e;
 }
 
-/* --- Reduced motion: Wisp sits still in the bottom-right corner (7.1) ----- */
+/* --- Reduced motion: Wisp stays static; bubble text still updates --------- */
 @media (prefers-reduced-motion: reduce) {
 
-  .wisp-layer .wisp-dock,
-  .wisp-layer--docked .wisp-dock {
-    transform: translate(calc(100vw - 80px), calc(100vh - 96px));
-    transition: none;
-  }
-
-  .wisp-wander,
   .wisp-spin,
   .wisp-spin.is-spinning,
+  .wisp-mood,
+  .wisp-layer[data-mood='happy'] .wisp-mood,
+  .wisp-layer[data-mood='worried'] .wisp-mood,
+  .wisp-eyes,
+  .wisp-arm,
+  .wisp-sweat,
+  .wisp-flame,
+  .wisp-sparkle,
+  .wisp-body,
+  .wisp-xp,
   .wisp-bubble {
     animation: none !important;
     transition: none !important;
+  }
+
+  .wisp-xp {
+    opacity: 1;
+    /* static; XpPopup unmounts itself after 1.5s */
   }
 }
 
@@ -220,6 +399,7 @@
 .bg-wisp {
   position: absolute;
   pointer-events: none;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8)) drop-shadow(0 0 20px rgba(200, 180, 255, 0.6));
   animation: bg-wisp-drift 90s linear infinite alternate;
 }
 

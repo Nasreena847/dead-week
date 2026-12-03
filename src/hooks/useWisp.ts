@@ -12,7 +12,7 @@ import {
   pickLine,
 } from '../utils/wispMessages';
 
-const GREETING_MS = 4000;
+export const GREETING_MS = 4000;
 const BUBBLE_MS = 3000;
 
 export interface WispBubble {

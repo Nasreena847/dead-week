@@ -107,6 +107,31 @@ describe('Wisp', () => {
   });
 });
 
+describe('Wisp dock styles', () => {
+  const css = readFileSync(resolve(process.cwd(), 'src/styles/wisp.css'), 'utf8');
+  const num = (re: RegExp) => Number(re.exec(css)?.[1]);
+
+  it('docks bottom-left, beside the sidebar from 1024px', () => {
+    expect(css).toMatch(/\.wisp-dock\s*\{[^}]*left:[^}]*bottom:/);
+    expect(css).toMatch(/@media \(min-width: 1024px\)\s*\{\s*\.wisp-dock\s*\{[^}]*--wisp-sidebar-width/);
+  });
+
+  it('keeps the layer below the drawers (50) and modals (100)', () => {
+    const z = num(/\.wisp-layer\s*\{[^}]*z-index:\s*(\d+)/);
+    expect(z).toBeLessThan(50);
+  });
+
+  it('documents and defines --wisp-dock-space for AppShell', () => {
+    expect(css).toMatch(/--wisp-dock-space:\s*var\(--space-11\)/);
+    expect(css).toMatch(/min-width: 1024px\)\s*\{\s*:root\s*\{\s*--wisp-dock-space:/);
+  });
+
+  it('stops body, bubble and mood animation under reduced motion', () => {
+    const block = css.slice(css.indexOf('Reduced motion: Wisp stays static'));
+    expect(block).toMatch(/\.wisp-body[\s\S]*animation: none !important/);
+  });
+});
+
 describe('Wisp messages', () => {
   it('has exactly 8 click lines', () => {
     expect(CLICK_LINES.length).toBe(8);

@@ -1,0 +1,58 @@
+/* =========================================================
+   Casper the Alchemist speech bubble (Cauldron page)
+   Requirements: 6.1-6.4
+   ========================================================= */
+
+.casper-alchemist {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.casper-alchemist__sprite {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+}
+
+.casper-alchemist__sprite svg {
+  width: 100%;
+  height: 100%;
+}
+
+.casper-alchemist__bubble {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  background: color-mix(in srgb, var(--color-surface) 55%, var(--color-panel));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel-lg);
+  box-shadow: var(--shadow-glow-purple);
+  color: var(--color-text);
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+
+/* Tail pointing at the avatar */
+.casper-alchemist__bubble::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(var(--space-1) * -1 - 1px);
+  width: var(--space-2);
+  height: var(--space-2);
+  background: inherit;
+  border-left: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+@media (max-width: 480px) {
+  .casper-alchemist__sprite {
+    width: 44px;
+    height: 44px;
+  }
+}

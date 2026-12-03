@@ -1,0 +1,61 @@
+/* Filter tabs for the Tombstones page. Tokens only. */
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Tabs wrap inside their own container so the page never scrolls sideways at 320px. */
+.filter-tabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.filter-tabs__tab {
+  min-height: var(--touch-target);
+  min-width: var(--touch-target);
+  padding: 0 var(--space-2);
+  font-family: var(--font-ui);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-spacing);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  background: var(--color-panel);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-panel);
+  cursor: pointer;
+}
+
+.filter-tabs__tab:hover {
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.filter-tabs__tab:focus-visible {
+  outline: 2px solid var(--color-accent-orange);
+  outline-offset: 2px;
+}
+
+.filter-tabs__tab--active {
+  color: var(--color-accent-orange);
+  background: var(--color-panel-raised);
+  border-color: var(--color-accent-orange);
+  box-shadow: var(--shadow-glow-orange);
+}
+
+.filter-tabs__sort {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-spacing);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}

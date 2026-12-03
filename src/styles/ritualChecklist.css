@@ -1,0 +1,219 @@
+/* Grimoire Ritual Checklist */
+.rituals {
+  background: var(--color-panel);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-panel-lg);
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+  padding: var(--space-3);
+  font-family: var(--font-ui);
+  color: var(--color-text);
+}
+
+.rituals__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.rituals__title {
+  margin: 0;
+  line-height: 1.25;
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  font-size: 1.5rem;
+}
+
+.rituals__summary {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+}
+
+.rituals__count {
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-spacing);
+  text-transform: uppercase;
+  color: var(--color-accent-orange);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 999px;
+  padding: 6px 12px;
+  white-space: nowrap;
+}
+
+/* Long lists scroll inside the panel */
+.rituals__list {
+  list-style: none;
+  margin: 0 0 var(--space-2);
+  padding: 0;
+  max-height: 360px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.rituals__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-panel-raised);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-panel);
+}
+
+.rituals__check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  flex: none;
+  margin: calc(var(--space-1) * -1) 0;
+  cursor: pointer;
+}
+
+.rituals__check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-accent-orange);
+  cursor: pointer;
+}
+
+.rituals__body {
+  flex: 1 1 120px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rituals__name {
+  overflow-wrap: anywhere;
+}
+
+.rituals__name--studied {
+  text-decoration: line-through;
+  color: var(--color-text-muted);
+}
+
+.rituals__meta {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.rituals__status {
+  flex: none;
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-spacing);
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+
+.rituals__status--exorcised { color: var(--status-exorcised); }
+.rituals__status--urgent { color: var(--status-urgent); }
+.rituals__status--pending { color: var(--status-pending); }
+
+.rituals__form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.rituals__input,
+.rituals__select {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  background: var(--color-bg-deep);
+  color: var(--color-text);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  font: inherit;
+}
+
+.rituals__input { flex: 1 1 220px; min-width: 0; }
+.rituals__select { flex: 0 1 180px; max-width: 100%; }
+
+.rituals__input:focus-visible,
+.rituals__select:focus-visible,
+.rituals__submit:focus-visible,
+.rituals__link:focus-visible,
+.rituals__check input:focus-visible {
+  outline: 2px solid var(--color-accent-orange);
+  outline-offset: 2px;
+}
+
+.rituals__submit {
+  min-height: var(--touch-target);
+  min-width: var(--touch-target);
+  padding: 0 var(--space-3);
+  background: var(--color-accent-orange);
+  color: var(--color-on-primary);
+  border: none;
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-glow-orange);
+}
+
+.rituals__submit:hover:not(:disabled) {
+  background: var(--color-accent-orange-hover);
+  box-shadow: var(--shadow-glow-orange-strong);
+}
+
+.rituals__submit:disabled,
+.rituals__input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.rituals__error {
+  margin: var(--space-1) 0 0;
+  color: var(--color-danger);
+}
+
+.rituals__prompt {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+}
+
+.rituals__link {
+  min-height: var(--touch-target);
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--color-accent-orange);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Visually hidden labels */
+.rituals__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 480px) {
+  .rituals { padding: var(--space-2); }
+  .rituals__select, .rituals__submit { flex: 1 1 100%; }
+}

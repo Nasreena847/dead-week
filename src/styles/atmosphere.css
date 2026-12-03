@@ -59,6 +59,26 @@
 }
 
 /* ---------------------------------------------------------
+   .atmo-star — tiny twinkling dot (opacity peaks at 0.6 to keep contrast)
+   --------------------------------------------------------- */
+@keyframes star-twinkle {
+  0% {
+    opacity: 0.15;
+  }
+  100% {
+    opacity: 0.6;
+  }
+}
+
+.atmo-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.35;
+  animation: star-twinkle 4s ease-in-out infinite alternate;
+}
+
+/* ---------------------------------------------------------
    .atmo-moon — pure-CSS glowing moon
    Positioned in the upper-right area
    --------------------------------------------------------- */
@@ -69,6 +89,8 @@
   width: 80px;
   height: 80px;
   border-radius: 50%;
+  /* Dimmed so light text stays at 4.5:1 even if it overlaps the moon */
+  opacity: 0.35;
   background: radial-gradient(
     circle at 38% 38%,
     #fffef0 0%,
@@ -138,8 +160,41 @@
    Freezes fog drift; preserves all static visuals.
    --------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  .fog {
+  .fog,
+  .atmo-star {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* ---------------------------------------------------------
+   Ghost Light Mode: brighter sky, stars and moon (static, no motion added)
+   --------------------------------------------------------- */
+.atmosphere--bright {
+  background: radial-gradient(ellipse at 50% 0%, #2a1a5e 0%, #120a2e 70%);
+}
+
+.atmosphere--bright .atmo-star {
+  opacity: 0.9;
+}
+
+.atmosphere--bright .atmo-moon {
+  filter: brightness(1.35) saturate(1.1);
+}
+
+.atmosphere--bright .fog {
+  filter: brightness(1.6);
+}
+
+@keyframes star-twinkle-bright {
+  0% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.atmosphere--bright .atmo-star {
+  animation-name: star-twinkle-bright;
 }

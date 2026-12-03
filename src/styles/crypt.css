@@ -1,0 +1,282 @@
+/* =========================================================
+   Subjects of the Crypt + SubjectCard (Grimoire dashboard)
+   Requirements: 5.1-5.13
+   Effect classes (tombstone--flicker/cracks/aura) come from tombstone.css.
+   ========================================================= */
+
+.crypt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.crypt__header > div {
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.crypt__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.crypt__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1.25;
+  color: var(--color-text);
+}
+
+.crypt__subtitle {
+  margin: var(--space-1) 0 0;
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+}
+
+.crypt__new {
+  min-height: var(--touch-target);
+  padding: var(--space-1) var(--space-3);
+  background: var(--color-accent-orange);
+  color: var(--color-on-primary);
+  border: none;
+  border-radius: var(--radius-panel);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-glow-orange);
+}
+
+.crypt__new:hover {
+  background: var(--color-accent-orange-hover);
+  box-shadow: var(--shadow-glow-orange-strong);
+}
+
+.crypt__new:focus-visible,
+.subject-card__flame:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+/* 1 column on mobile, 2 columns from 768px */
+.crypt__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+/* Two columns once the main column is wide enough (it is 768px+ wide below the
+   desktop breakpoint; beside the right column it needs about 520px). */
+@container (min-width: 520px) {
+  .crypt__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- card ---------- */
+.subject-card {
+  /* glow and bar color per state */
+  --stone-glow: var(--curse-calm);
+  --bar-color: var(--curse-calm);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-3);
+  background: var(--color-panel);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-panel-lg);
+  overflow: hidden;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--stone-glow) 40%, transparent), var(--shadow-card);
+}
+
+.subject-card[data-state="flickering"] { --stone-glow: var(--curse-flickering); --bar-color: var(--curse-flickering); }
+.subject-card[data-state="cracked"] { --stone-glow: var(--curse-cracked); --bar-color: var(--curse-cracked); }
+.subject-card[data-state="haunted"] { --stone-glow: var(--curse-haunted); --bar-color: var(--curse-haunted); }
+
+/* Content sits above the decorative cracks overlay so lines never cross text */
+.subject-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.subject-card.tombstone--cracks::after {
+  z-index: 0;
+}
+
+.subject-card__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+/* small uppercase label style */
+.subject-card__rip,
+.subject-card__label {
+  margin: 0;
+  font-size: var(--label-size);
+  letter-spacing: var(--label-spacing);
+  font-weight: var(--label-weight);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.subject-card__icon {
+  font-size: 1.5rem;
+  color: var(--bar-color);
+}
+
+.subject-card__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1.25;
+  max-width: 100%;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.subject-card__subtitle {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.subject-card__critical {
+  padding: 2px var(--space-1);
+  border: 1px solid var(--status-critical);
+  border-radius: 999px;
+  color: var(--status-critical);
+  font-size: var(--label-size);
+  font-weight: 700;
+  letter-spacing: var(--label-spacing);
+}
+
+.subject-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+
+.subject-card__chip {
+  max-width: 100%;
+  padding: 4px var(--space-1);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 999px;
+  background: var(--color-panel-raised);
+  font-size: 0.8125rem;
+  color: var(--color-text);
+}
+
+.subject-card__rites {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+/* ---------- doom severity bar ---------- */
+.subject-card__doom {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.subject-card__doom-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+/* Plain text color: state colors such as haunted red are under 4.5:1 on the panel */
+.subject-card__percent {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.subject-card__bar {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--color-bg-deep);
+  overflow: hidden;
+}
+
+.subject-card__bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--bar-color);
+  box-shadow: 0 0 calc(6px + 10px * var(--meter-intensity, 0)) var(--bar-color);
+  transition: width 0.3s ease;
+}
+
+/* ---------- next + flame ---------- */
+.subject-card__next-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+
+.subject-card__next {
+  margin: 0;
+  min-width: 0;
+  font-size: 0.9375rem;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.subject-card__flame {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  background: var(--color-panel-raised);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 50%;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.subject-card__flame[aria-expanded="true"] {
+  border-color: var(--color-accent-orange);
+  box-shadow: var(--shadow-glow-orange);
+}
+
+.subject-card__details {
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+/* keep the cracks overlay and delete controls above card background */
+.subject-card .tombstone-delete {
+  margin-block-start: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .subject-card,
+  .subject-card.tombstone--flicker,
+  .subject-card.tombstone--aura {
+    animation: none;
+    transition: none;
+  }
+
+  .subject-card__bar-fill {
+    transition: none;
+  }
+
+  .subject-card.tombstone--flicker {
+    filter: brightness(0.9);
+  }
+
+  .subject-card.tombstone--aura {
+    box-shadow: 0 0 24px color-mix(in srgb, var(--curse-haunted) 80%, transparent), var(--shadow-card);
+  }
+}

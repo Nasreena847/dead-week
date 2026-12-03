@@ -1,0 +1,183 @@
+/* =========================================================
+   Add-subject drawer (slides in from the right) and topic chips.
+   Tokens only (see tokens.css).
+   ========================================================= */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: flex-end;
+  background: var(--color-base);
+  background: color-mix(in srgb, var(--color-base) 75%, transparent);
+  animation: drawer-fade 250ms ease-out both;
+}
+.drawer-panel {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--space-16) * 3.25); /* 416px on larger screens */
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: var(--space-3) var(--space-2);
+  color: var(--color-text);
+  background: var(--color-panel);
+  border-left: 1px solid var(--color-border-subtle);
+  box-shadow: var(--shadow-card), var(--shadow-glow-purple);
+  animation: drawer-in 250ms ease-out both;
+}
+@keyframes drawer-in {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+@keyframes drawer-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+}
+.drawer-close {
+  flex: none;
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  font: inherit;
+  font-size: 1.5rem;
+  color: var(--color-text);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+.drawer-close:hover { color: var(--color-primary); }
+.drawer-close:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.modal-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: normal;
+  color: var(--color-primary);
+}
+
+.modal-form,
+.modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.modal-form { gap: var(--space-2); }
+
+.modal-field label { color: var(--color-text-muted); }
+
+.modal-field input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-1);
+  font: inherit;
+  color: var(--color-text);
+  background: var(--color-base);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.modal-field input:focus-visible,
+.modal-btn:focus-visible,
+.topic-chip__remove:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  box-shadow: var(--shadow-glow-primary);
+}
+
+.modal-field input[aria-invalid='true'] { border-color: var(--color-danger); }
+
+.modal-topic-row {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.modal-error {
+  margin: 0;
+  color: var(--color-danger);
+}
+
+.modal-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topic-chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-width: 0;
+  padding-left: var(--space-2);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.topic-chip__name { overflow-wrap: anywhere; }
+
+.topic-chip__remove {
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  font: inherit;
+  color: var(--color-text);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.topic-chip__remove:hover { color: var(--color-danger); }
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-1);
+}
+
+.modal-btn {
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  font: inherit;
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.modal-btn--primary {
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.modal-btn--primary:hover {
+  background: var(--color-primary-hover);
+  box-shadow: var(--shadow-glow-primary);
+}
+
+.modal-btn--secondary {
+  color: var(--color-text);
+  background: var(--color-surface-raised);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer-panel,
+  .drawer-backdrop { animation: none; }
+}

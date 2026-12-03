@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import type { Subject } from '../types';
 import { getTombstoneState } from '../utils/getTombstoneState';
-import { formatDaysLeft, formatExamDate } from '../utils/formatDaysLeft';
+import { effectsFor } from '../utils/curseVisuals';
+import { formatExamDate } from '../utils/formatDaysLeft';
 import { CurseMeter } from './CurseMeter';
+import { DaysLeftChip } from './DaysLeftChip';
 import { TopicList } from './TopicList';
 import { AddTopicForm } from './AddTopicForm';
 
@@ -14,13 +16,27 @@ interface TombstoneProps {
   onToggleTopic(id: string): void;
 }
 
+/** Builds the class list from the state's effects; only the current state's effects are present. */
+function classesFor(state: ReturnType<typeof getTombstoneState>): string {
+  const fx = effectsFor(state);
+  return [
+    'tombstone',
+    fx.glow && 'tombstone--glow',
+    fx.flicker && 'tombstone--flicker',
+    fx.cracks && 'tombstone--cracks',
+    fx.aura && 'tombstone--aura',
+  ]
+    .filter(Boolean)
+    .join(' ');
+}
+
 export function Tombstone({ subject, onDelete, onAddTopic, onRemoveTopic, onToggleTopic }: TombstoneProps) {
   const state = getTombstoneState(subject.curseLevel);
   // Two-step delete: first click asks for confirmation
   const [confirmingDelete, setConfirmingDelete] = useState<boolean>(false);
 
   return (
-    <article className="tombstone" data-state={state}>
+    <article className={classesFor(state)} data-state={state}>
       {state === 'haunted' && (
         <div className="tombstone-ghost" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
@@ -32,8 +48,9 @@ export function Tombstone({ subject, onDelete, onAddTopic, onRemoveTopic, onTogg
         <h2 className="tombstone-name">{subject.name}</h2>
         <CurseMeter curseLevel={subject.curseLevel} state={state} />
       </header>
-      <p className="tombstone-exam-date">Exam: {formatExamDate(subject.examDate)}</p>
-      <p className="tombstone-days-left">{formatDaysLeft(subject.examDate)}</p>
+      <p className="tombstone-exam-date">
+        Exam: {formatExamDate(subject.examDate)} <DaysLeftChip examDate={subject.examDate} />
+      </p>
       <TopicList
         topics={subject.topics}
         onToggle={onToggleTopic}

@@ -1,0 +1,75 @@
+/* AppShell layout: sidebar + (top bar, content). Mobile first. */
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  /* Never scroll sideways, even at 320px */
+  overflow-x: hidden;
+  /* `clip` does not create a scroll container, so the sticky sidebar keeps sticking to the viewport */
+  overflow-x: clip;
+  background: var(--color-bg-deep);
+}
+
+.app-shell__layout {
+  position: relative;
+  z-index: 1;
+  /* above AtmosphereLayer (z-index 0) */
+  display: flex;
+  align-items: stretch;
+  min-height: 100vh;
+  min-height: 100dvh;
+  min-width: 0;
+}
+
+.app-shell__body {
+  flex: 1 1 auto;
+  min-width: 0;
+  /* lets the flex child shrink instead of overflowing */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Content region: reserves room for the fixed Wisp companion */
+.app-shell__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-2);
+  padding-bottom: var(--wisp-dock-space);
+  min-width: 0;
+}
+
+.app-shell__main-col {
+  container-type: inline-size;
+}
+
+.app-shell__main-col,
+.app-shell__side-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+/* Anchored sections should not hide under the sticky top bar */
+.app-shell__content section {
+  scroll-margin-top: var(--space-9);
+  min-width: 0;
+}
+
+/* XP pop-up host: zero-size fixed anchor; .wisp-xp positions itself inside */
+.app-shell__xp {
+  position: fixed;
+  z-index: 60;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .app-shell__content {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+    align-items: start;
+    padding: var(--space-3);
+    padding-bottom: var(--wisp-dock-space);
+  }
+}

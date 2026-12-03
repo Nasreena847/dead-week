@@ -1,0 +1,788 @@
+{
+  "pbtResults": {
+    "2.2 Write unit and property tests for `levelCurve`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796048435462
+    },
+    "2.4 Write unit and property tests for `gameStore`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796048696858
+    },
+    "2.8 Write unit and property tests for `subjectCode` and `nextUnstudiedTopic`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796048720478
+    },
+    "2.10 Write unit and property tests for `witchingHour`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796048841875
+    },
+    "2.6 Write unit and property tests for `feats`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796048874512
+    },
+    "2.12 Write unit and property tests for `ritualStatus` and `isCritical`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796048880730
+    }
+  },
+  "executionHistory": {
+    "1.1 Add Space Grotesk and orange accent tokens": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048204034
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048236915
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048359120
+      }
+    ],
+    "2.1 Implement `src/utils/levelCurve.ts`": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048204262
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048237547
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048359276
+      }
+    ],
+    "2.2 Write unit and property tests for `levelCurve`": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048204520
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048383527
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048749808
+      }
+    ],
+    "2.3 Implement `src/utils/gameStore.ts`": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048204694
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048237060
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048359603
+      }
+    ],
+    "2.4 Write unit and property tests for `gameStore`": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048204818
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048383819
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048750323
+      }
+    ],
+    "2.5 Implement `src/utils/feats.ts`": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048204955
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048382846
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048751090
+      }
+    ],
+    "2.6 Write unit and property tests for `feats`": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048205112
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048788505
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048937394
+      }
+    ],
+    "2.7 Implement `src/utils/subjectCode.ts`": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048205367
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048237222
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048359813
+      }
+    ],
+    "2.8 Write unit and property tests for `subjectCode` and `nextUnstudiedTopic`": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048205559
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048383297
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048751627
+      }
+    ],
+    "2.9 Implement `src/utils/witchingHour.ts`": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048205713
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048237351
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048359455
+      }
+    ],
+    "2.10 Write unit and property tests for `witchingHour`": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048205848
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048788281
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048937962
+      }
+    ],
+    "2.11 Implement `src/utils/ritualStatus.ts`": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048205990
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048383081
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048752144
+      }
+    ],
+    "2.12 Write unit and property tests for `ritualStatus` and `isCritical`": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048206114
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048788649
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048938451
+      }
+    ],
+    "3. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048206314
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048966248
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796049700451
+      }
+    ],
+    "4.1 Implement `src/hooks/useGameStore.ts`": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048206459
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048966580
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796049700600
+      }
+    ],
+    "4.2 Implement `src/hooks/useAmbientSound.ts`": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048206644
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048966452
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796049700739
+      }
+    ],
+    "4.3 Implement `src/hooks/usePomodoro.ts`": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048206802
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048966918
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796049701020
+      }
+    ],
+    "4.4 Implement `src/hooks/useToast.ts`": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048206943
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048966730
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796049701451
+      }
+    ],
+    "4.5 Write hook tests in `src/hooks/grimoireHooks.test.tsx`": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048207087
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796050388825
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796051066433
+      }
+    ],
+    "5.1 Implement `Toast` with `src/styles/toast.css`": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048207258
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796049719652
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796049940329
+      }
+    ],
+    "5.2 Implement `Sidebar` and `SidebarDrawer` with `src/styles/sidebar.css`": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048207413
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796049947912
+      }
+    ],
+    "5.3 Rewrite `src/components/TopBar.tsx` with `src/styles/topbar.css`": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048207580
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796049953004
+      }
+    ],
+    "5.4 Implement `HeroCard` with `src/styles/heroCard.css`": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048207791
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796049968398
+      }
+    ],
+    "5.5 Implement `SubjectsOfTheCrypt` and `SubjectCard` with `src/styles/crypt.css`": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048207930
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796049719936
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796049985077
+      }
+    ],
+    "5.6 Implement `AddSubjectDrawer` as a right slide-in restyle of `SubjectModal`": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048208103
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796050003090
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796050286521
+      }
+    ],
+    "5.7 Implement `HauntedCauldron` with `src/styles/cauldron.css`": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048208295
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796050021677
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796050300456
+      }
+    ],
+    "5.8 Implement `ArcaneFeats` with `src/styles/feats.css`": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048208467
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796050027684
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796050335969
+      }
+    ],
+    "5.9 Implement `CovenPanel` with `src/styles/coven.css`": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048208654
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796050057532
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796050346245
+      }
+    ],
+    "5.10 Implement `RitualChecklist` with `src/styles/ritualChecklist.css`": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048208873
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796050065682
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796050355565
+      }
+    ],
+    "5.11 Redraw `WispSprite` as a fun, game-like, chunky mascot": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048209024
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796050372165
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796051048440
+      }
+    ],
+    "5.12 Place the floating companion bottom-left on desktop": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048209169
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796051079161
+      },
+      {
+        "executionId": "d2fa745a-451c-48fc-8f74-befd966d6a71",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796129531314
+      }
+    ],
+    "5.13 Implement `WispCard` with `src/styles/wispCard.css`": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048209403
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796051111872
+      },
+      {
+        "executionId": "d2fa745a-451c-48fc-8f74-befd966d6a71",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796129531849
+      }
+    ],
+    "5.14 Write component tests for Sidebar, TopBar, HeroCard and Toast": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048209569
+      },
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796051130939
+      },
+      {
+        "executionId": "d2fa745a-451c-48fc-8f74-befd966d6a71",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796129073853
+      },
+      {
+        "executionId": "d2fa745a-451c-48fc-8f74-befd966d6a71",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796129083326
+      },
+      {
+        "executionId": "d2fa745a-451c-48fc-8f74-befd966d6a71",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796129290598
+      }
+    ],
+    "5.15 Write component tests for SubjectCard, SubjectsOfTheCrypt and AddSubjectDrawer": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048209702
+      },
+      {
+        "executionId": "d2fa745a-451c-48fc-8f74-befd966d6a71",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796129083212
+      },
+      {
+        "executionId": "d2fa745a-451c-48fc-8f74-befd966d6a71",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796129313776
+      }
+    ],
+    "5.16 Write component tests for HauntedCauldron, ArcaneFeats, CovenPanel, RitualChecklist, WispCard and the redrawn Wisp": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048209961
+      },
+      {
+        "executionId": "d2fa745a-451c-48fc-8f74-befd966d6a71",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796129532521
+      },
+      {
+        "executionId": "d2fa745a-451c-48fc-8f74-befd966d6a71",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796129784675
+      }
+    ],
+    "6. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048210112
+      },
+      {
+        "executionId": "d2fa745a-451c-48fc-8f74-befd966d6a71",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796131828875
+      },
+      {
+        "executionId": "d2fa745a-451c-48fc-8f74-befd966d6a71",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796132303521
+      }
+    ],
+    "7.1 Implement `AppShell` with `src/styles/shell.css`": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048210323
+      },
+      {
+        "executionId": "d2fa745a-451c-48fc-8f74-befd966d6a71",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796129546042
+      },
+      {
+        "executionId": "d2fa745a-451c-48fc-8f74-befd966d6a71",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796129770270
+      }
+    ],
+    "7.2 Wire `src/App.tsx`": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048210484
+      },
+      {
+        "executionId": "d2fa745a-451c-48fc-8f74-befd966d6a71",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796129805588
+      },
+      {
+        "executionId": "d2fa745a-451c-48fc-8f74-befd966d6a71",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796130051069
+      }
+    ],
+    "7.3 Write integration tests for `App`": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048210645
+      },
+      {
+        "executionId": "d2fa745a-451c-48fc-8f74-befd966d6a71",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796130051588
+      },
+      {
+        "executionId": "d2fa745a-451c-48fc-8f74-befd966d6a71",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796131481170
+      }
+    ],
+    "8.1 Delete superseded components, utilities and tests": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048210776
+      },
+      {
+        "executionId": "d2fa745a-451c-48fc-8f74-befd966d6a71",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796130063011
+      },
+      {
+        "executionId": "d2fa745a-451c-48fc-8f74-befd966d6a71",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796131480885
+      }
+    ],
+    "9.1 Polish the UI against the reference screenshot": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048210907
+      },
+      {
+        "executionId": "d2fa745a-451c-48fc-8f74-befd966d6a71",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796131493880
+      },
+      {
+        "executionId": "d2fa745a-451c-48fc-8f74-befd966d6a71",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796131817841
+      }
+    ],
+    "10. Final checkpoint - Run `tsc` and the full Vitest suite": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048211034
+      },
+      {
+        "executionId": "d2fa745a-451c-48fc-8f74-befd966d6a71",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796132311731
+      },
+      {
+        "executionId": "d2fa745a-451c-48fc-8f74-befd966d6a71",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796132409574
+      }
+    ],
+    "1. Design tokens and fonts": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048360037
+      }
+    ],
+    "2. Pure utilities": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796048938555
+      }
+    ],
+    "4. Hooks": [
+      {
+        "executionId": "77bb437d-56b3-4fa1-9d51-c64d6b2aaf5e",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796051066637
+      }
+    ],
+    "5. Presentational components": [
+      {
+        "executionId": "d2fa745a-451c-48fc-8f74-befd966d6a71",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796129785007
+      }
+    ],
+    "8. Remove superseded files": [
+      {
+        "executionId": "d2fa745a-451c-48fc-8f74-befd966d6a71",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796131480972
+      }
+    ],
+    "7. AppShell and App wiring": [
+      {
+        "executionId": "d2fa745a-451c-48fc-8f74-befd966d6a71",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796131481290
+      }
+    ],
+    "9. Visual polish": [
+      {
+        "executionId": "d2fa745a-451c-48fc-8f74-befd966d6a71",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796131818240
+      }
+    ]
+  }
+}

@@ -1,6 +1,7 @@
-import { describe, it } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import * as fc from 'fast-check';
-import { greetingFor, pickLine } from './wispMessages';
+import { CHECKED_LINE, CLICK_LINES, greetingFor, pickLine } from './wispMessages';
+import { GREETING_MS } from '../hooks/useWisp';
 
 describe('wispMessages', () => {
   // Feature: wisp-mascot-polish, Property 3: Greeting text reflects the subject count
@@ -29,5 +30,24 @@ describe('wispMessages', () => {
       ),
       { numRuns: 100 },
     );
+  });
+});
+
+describe('Wisp text limits', () => {
+  // **Validates: Requirements 10.3, 10.6, 10.9**
+  it('has exactly 8 click lines, each 1-60 characters', () => {
+    expect(CLICK_LINES.length).toBe(8);
+    for (const line of CLICK_LINES) {
+      expect(line.length).toBeGreaterThanOrEqual(1);
+      expect(line.length).toBeLessThanOrEqual(60);
+    }
+  });
+
+  it('shows the greeting for at most 5000 ms', () => {
+    expect(GREETING_MS).toBeLessThanOrEqual(5000);
+  });
+
+  it("uses '+10' as the checked line", () => {
+    expect(CHECKED_LINE).toBe('+10');
   });
 });

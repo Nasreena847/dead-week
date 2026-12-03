@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { validateTopicName } from '../utils/topicValidation';
 
 interface AddTopicFormProps {
@@ -7,6 +7,7 @@ interface AddTopicFormProps {
 }
 
 export function AddTopicForm({ existingTopics, onAdd }: AddTopicFormProps) {
+  const inputId = useId();
   const [name, setName] = useState('');
   const [error, setError] = useState<string | null>(null);
 
@@ -25,7 +26,9 @@ export function AddTopicForm({ existingTopics, onAdd }: AddTopicFormProps) {
   return (
     <form className="add-topic-form" onSubmit={handleSubmit}>
       <div className="form-field">
+        <label htmlFor={inputId} className="add-topic-label">New topic name</label>
         <input
+          id={inputId}
           type="text"
           value={name}
           onChange={(e) => {
@@ -33,11 +36,10 @@ export function AddTopicForm({ existingTopics, onAdd }: AddTopicFormProps) {
             setError(null);
           }}
           placeholder="Add a topic..."
-          aria-label="New topic name"
-          aria-describedby={error ? 'topic-error' : undefined}
+          aria-describedby={error ? `${inputId}-error` : undefined}
         />
         {error && (
-          <span id="topic-error" className="field-error" role="alert">
+          <span id={`${inputId}-error`} className="field-error" role="alert">
             {error}
           </span>
         )}

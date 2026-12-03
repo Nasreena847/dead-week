@@ -6,6 +6,11 @@ import { placeBubble } from '../utils/bubblePlacement';
 import type { BubblePlacement } from '../utils/bubblePlacement';
 import { SpeechBubble } from './SpeechBubble';
 import { WispSprite } from './WispSprite';
+import { XpPopup } from './XpPopup';
+import { CHECKED_LINE } from '../utils/wispMessages';
+
+/** XP shown per checked topic (matches CHECKED_LINE "+10"). */
+const XP_PER_TOPIC = 10;
 
 interface WispProps {
   /** Read-only. Wisp never changes subjects. */
@@ -14,7 +19,7 @@ interface WispProps {
 
 const INITIAL_PLACEMENT: BubblePlacement = { left: 0, top: 0, tailX: 16, side: 'above' };
 
-/** Wisp the ghost: layer, dock, wander wrapper, clickable body and speech bubble. */
+/** Wisp the mascot: fixed bottom-left companion with clickable body, XP pop-up and speech bubble. */
 export function Wisp({ subjects }: WispProps): ReactElement {
   const { mood, docked, bubble, spinId, onWispClick } = useWisp(subjects);
   const layerRef = useRef<HTMLDivElement>(null);
@@ -24,6 +29,7 @@ export function Wisp({ subjects }: WispProps): ReactElement {
   const visible = bubble?.visible ?? false;
   const speaking = visible && !docked;
   const bubbleId = bubble?.id;
+  const showXp = visible && bubble?.text === CHECKED_LINE;
 
   // Place the bubble once per new bubble, from Wisp's measured rect.
   // Wander is paused while speaking, so the measurement stays accurate.
@@ -51,13 +57,19 @@ export function Wisp({ subjects }: WispProps): ReactElement {
     .join(' ');
 
   return (
-    <div className={classes} ref={layerRef}>
+    <div className={classes} ref={layerRef} data-mood={mood}>
       <div className="wisp-dock">
         <div className="wisp-wander">
+          {/* Floating +10 XP text; keyed so each new checked topic replays it */}
+          {showXp && (
+            <XpPopup amount={XP_PER_TOPIC} key={bubbleId} />
+          )}
           <button type="button" className="wisp-body" ref={bodyRef} onClick={onWispClick}>
-            {/* Keyed so each spinId change remounts it and replays the spin */}
+            {/* Keyed so each spinId change remounts it and replays the hop */}
             <div className={spinId > 0 ? 'wisp-spin is-spinning' : 'wisp-spin'} key={spinId}>
-              <WispSprite mood={mood} />
+              <div className="wisp-mood">
+                <WispSprite mood={mood} />
+              </div>
             </div>
           </button>
         </div>

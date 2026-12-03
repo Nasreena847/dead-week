@@ -1,0 +1,120 @@
+/* Brew action bar: buff text on the left, actions on the right; stacks below 640px. */
+.brew-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-panel-lg);
+  background: var(--color-panel);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+}
+
+.brew-bar__buff {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.brew-bar__label {
+  color: var(--color-text-muted);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-spacing);
+  text-transform: uppercase;
+}
+
+.brew-bar__buff-text {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.brew-bar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.brew-bar__brew {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.brew-bar__ghost,
+.brew-bar__primary {
+  min-height: var(--touch-target);
+  min-width: var(--touch-target);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-md);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.brew-bar__ghost {
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text);
+}
+
+.brew-bar__ghost:hover {
+  border-color: var(--color-accent-orange);
+  box-shadow: var(--shadow-glow-purple);
+}
+
+.brew-bar__primary {
+  min-height: var(--space-7);
+  border: 1px solid var(--color-accent-orange);
+  background: var(--color-accent-orange);
+  color: var(--color-on-primary);
+  font-size: 1.05rem;
+  box-shadow: var(--shadow-glow-orange);
+}
+
+.brew-bar__primary:hover:not(:disabled) {
+  background: var(--color-accent-orange-hover);
+  box-shadow: var(--shadow-glow-orange-strong);
+}
+
+.brew-bar__primary:disabled {
+  border-color: var(--color-border-subtle);
+  background: var(--color-panel-raised);
+  color: var(--color-text-muted);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.brew-bar__ghost:focus-visible,
+.brew-bar__primary:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.brew-bar__reason {
+  margin: 0;
+  color: var(--status-urgent);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 639px) {
+  .brew-bar,
+  .brew-bar__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .brew-bar__ghost,
+  .brew-bar__primary {
+    width: 100%;
+  }
+}
