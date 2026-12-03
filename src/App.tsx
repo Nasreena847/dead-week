@@ -22,6 +22,7 @@ const PAGE_HEADING_IDS: Record<PageId, string> = {
   grimoire: 'hero-card-title',
   tombstones: 'tombstones-page-title',
   cauldron: 'cauldron-page-title',
+  witching: 'witching-page-title',
 };
 
 export default function App() {

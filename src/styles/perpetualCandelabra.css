@@ -1,0 +1,146 @@
+/* Perpetual Candelabra widget. Tokens only. */
+.perpetual-candelabra {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-panel-lg);
+  background: var(--color-panel);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+}
+.perpetual-candelabra__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.perpetual-candelabra__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: var(--color-accent-orange);
+}
+.perpetual-candelabra__chip {
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel-lg);
+  background: var(--color-panel-raised);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-spacing);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.perpetual-candelabra__chip:hover {
+  border-color: var(--color-accent-orange);
+}
+.perpetual-candelabra__chip:focus-visible {
+  outline: 2px solid var(--color-accent-orange);
+  outline-offset: 2px;
+}
+.perpetual-candelabra__chip--on {
+  border-color: var(--color-accent-orange);
+  background: var(--color-accent-orange);
+  color: var(--color-on-primary);
+  box-shadow: var(--shadow-glow-orange);
+}
+
+.perpetual-candelabra__candles {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.perpetual-candelabra__candle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.perpetual-candelabra__flame {
+  width: var(--space-2);
+  height: var(--space-3);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: var(--color-accent-orange);
+  box-shadow: var(--shadow-glow-orange-strong);
+  transform-origin: 50% 100%;
+}
+.perpetual-candelabra__wax {
+  width: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: var(--color-surface-raised);
+}
+.perpetual-candelabra__candle--tall .perpetual-candelabra__wax {
+  height: var(--space-10);
+}
+.perpetual-candelabra__candle--mid .perpetual-candelabra__wax {
+  height: var(--space-8);
+}
+.perpetual-candelabra__candle--short .perpetual-candelabra__wax {
+  height: var(--space-5);
+}
+.perpetual-candelabra__candle-label {
+  color: var(--color-text-muted);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-spacing);
+  text-transform: uppercase;
+}
+
+.perpetual-candelabra__caption {
+  margin: 0;
+  color: var(--color-text);
+}
+.perpetual-candelabra__frequency {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-spacing);
+  text-transform: uppercase;
+}
+
+/* Flames only move when the root carries the flicker class (motion allowed). */
+@keyframes perpetual-candelabra-flicker {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1, 1);
+  }
+  30% {
+    opacity: 0.85;
+    transform: scale(0.92, 1.08) rotate(-3deg);
+  }
+  60% {
+    opacity: 0.95;
+    transform: scale(1.05, 0.95) rotate(3deg);
+  }
+}
+.perpetual-candelabra--flicker .perpetual-candelabra__flame {
+  animation: perpetual-candelabra-flicker 1.4s ease-in-out infinite;
+}
+.perpetual-candelabra--flicker .perpetual-candelabra__candle:nth-child(2) .perpetual-candelabra__flame {
+  animation-delay: 0.4s;
+}
+.perpetual-candelabra--flicker .perpetual-candelabra__candle:nth-child(3) .perpetual-candelabra__flame {
+  animation-delay: 0.8s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .perpetual-candelabra--flicker .perpetual-candelabra__flame {
+    animation: none;
+  }
+}

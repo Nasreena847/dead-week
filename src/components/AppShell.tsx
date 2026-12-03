@@ -11,6 +11,7 @@ import { AtmosphereLayer } from './AtmosphereLayer';
 import { NAV_ITEMS, Sidebar, type SectionId } from './Sidebar';
 import { TombstonesPage } from './TombstonesPage';
 import CauldronPage from './CauldronPage';
+import { WitchingPage } from './WitchingPage';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { xpForStudyAction } from '../utils/gameStore';
 import { SidebarDrawer } from './SidebarDrawer';
@@ -135,7 +136,13 @@ export function AppShell(props: AppShellProps) {
   const { page, onNavigatePage } = props;
   const prefersReducedMotion = usePrefersReducedMotion();
   const activeSection: SectionId =
-    page === 'tombstones' ? 'tombstones' : page === 'cauldron' ? 'cauldron' : lastGrimoireSection;
+    page === 'tombstones'
+      ? 'tombstones'
+      : page === 'cauldron'
+        ? 'cauldron'
+        : page === 'witching'
+          ? 'witching'
+          : lastGrimoireSection;
 
   const handleNavigate = useCallback(
     (id: SectionId) => {
@@ -243,6 +250,15 @@ export function AppShell(props: AppShellProps) {
                 onBrew={props.onBrew}
                 onReturn={() => onNavigatePage('grimoire')}
                 onToast={props.onToast}
+              />
+            ) : page === 'witching' ? (
+              <WitchingPage
+                subjects={subjects}
+                onToggleTopic={onToggleTopic}
+                onOpenAddDrawer={() => setAddOpen(true)}
+                onToast={props.onToast}
+                reducedMotion={prefersReducedMotion}
+                now={now}
               />
             ) : page === 'tombstones' ? (
               <TombstonesPage

@@ -97,6 +97,16 @@
    --color-orange-soft: rgba(255, 122, 26, 0.14);
    --color-purple-soft: rgba(160, 120, 255, 0.12);
    --cauldron-page-gap: var(--space-3);
+   /* Witching Hour page */
+   --witching-page-gap: var(--space-3);
+   --witching-side-min: 280px;
+   --witching-side-max: 360px;
+   --color-night-deep: #05030f;
+   /* digit tile background */
+   --color-night-raised: #150d2b;
+   /* countdown panel gradient start */
+   --color-ward-border: rgba(160, 120, 255, 0.7);
+   --color-ward-fill: rgba(90, 50, 170, 0.35);
    /* Layout */
    --max-width-app: 1100px;
    --touch-target: 44px;

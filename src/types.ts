@@ -23,10 +23,10 @@ export type TombstoneState = 'calm' | 'flickering' | 'cracked' | 'haunted';
 export const STORAGE_KEY = "dead-week:subjects";
 
 /** Top-level pages switched from the Sidebar. */
-export type PageId = 'grimoire' | 'tombstones' | 'cauldron';
+export type PageId = 'grimoire' | 'tombstones' | 'cauldron' | 'witching';
 
 /** What a Sidebar nav click does: switch page, optionally scrolling to a section. */
 export interface NavTarget {
   page: PageId;
-  sectionId?: 'witching' | 'coven';
+  sectionId?: 'coven';
 }

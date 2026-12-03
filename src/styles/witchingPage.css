@@ -1,0 +1,58 @@
+/* Witching Hour page layout. Stacked below 1024px, two columns above. */
+.witching-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--witching-page-gap);
+  width: 100%;
+  min-width: 0;
+  color: var(--color-text);
+  font-family: var(--font-ui);
+}
+
+/* The page takes the full content width, not just the Grimoire's first column */
+.app-shell__content>.witching-page {
+  grid-column: 1 / -1;
+}
+
+.witching-page__title {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 5vw, 2.25rem);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.witching-page__title:focus-visible {
+  outline: 2px solid var(--color-accent-orange);
+  outline-offset: 4px;
+}
+
+.witching-page__main,
+.witching-page__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--witching-page-gap);
+  min-width: 0;
+}
+
+.witching-page__main>*,
+.witching-page__side>*,
+.witching-page__footer {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.witching-page__footer {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 1024px) {
+  .witching-page {
+    grid-template-columns: minmax(0, 1fr) minmax(var(--witching-side-min), var(--witching-side-max));
+    align-items: start;
+  }
+}

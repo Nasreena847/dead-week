@@ -7,7 +7,7 @@ export const NAV_ITEMS = [
   { id: 'grimoire', label: 'Grimoire', target: { page: 'grimoire' } },
   { id: 'tombstones', label: 'Tombstones', target: { page: 'tombstones' } },
   { id: 'cauldron', label: 'Haunted Cauldron', target: { page: 'cauldron' } },
-  { id: 'witching', label: 'Witching Hour', target: { page: 'grimoire', sectionId: 'witching' } },
+  { id: 'witching', label: 'Witching Hour', target: { page: 'witching' } },
   { id: 'coven', label: 'Coven Study Hub', target: { page: 'grimoire', sectionId: 'coven' } },
 ] as const satisfies readonly { id: string; label: string; target: NavTarget }[];
 

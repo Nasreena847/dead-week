@@ -1,0 +1,158 @@
+/* Witching Hour: doom countdown hero panel */
+.countdown-matrix {
+  background: linear-gradient(160deg, var(--color-night-raised) 0%, var(--color-base) 100%);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card), var(--shadow-glow-purple);
+  padding: var(--space-3);
+  min-width: 0;
+}
+
+.countdown-matrix__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+.countdown-matrix__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-panel-lg);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  background: var(--color-night-deep);
+}
+
+.countdown-matrix__chip--warn {
+  border-color: var(--color-primary);
+}
+
+.countdown-matrix__chip--ward {
+  border-color: var(--color-ward-border);
+  background: var(--color-ward-fill);
+}
+
+.countdown-matrix__chip--range {
+  margin-left: auto;
+  color: var(--color-text-muted);
+}
+
+.countdown-matrix__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: var(--shadow-glow-primary);
+}
+
+.countdown-matrix__body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  margin-top: var(--space-2);
+}
+
+.countdown-matrix__clock {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.countdown-matrix__slot {
+  flex: 0 1 280px;
+  min-width: 0;
+}
+
+.countdown-matrix__label {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+}
+
+.countdown-matrix__digits {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.countdown-matrix__group {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+/* Tile fills its group so adjacent groups can never overlap; font scales with viewport. */
+.countdown-matrix__tile {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--space-1) 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 8vw, 4rem);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-primary);
+  text-shadow: var(--shadow-glow-primary);
+  background: var(--color-night-deep);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.countdown-matrix__tile--flip {
+  animation: countdown-matrix-flip 0.4s ease-out;
+}
+
+@keyframes countdown-matrix-flip {
+  from {
+    transform: rotateX(-70deg);
+    opacity: 0.4;
+  }
+  to {
+    transform: rotateX(0);
+    opacity: 1;
+  }
+}
+
+.countdown-matrix__unit {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+}
+
+.countdown-matrix__colon {
+  align-self: flex-start;
+  padding-top: var(--space-1);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 6vw, 3rem);
+  line-height: 1.1;
+  color: var(--color-text-muted);
+}
+
+.countdown-matrix__empty {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  color: var(--color-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .countdown-matrix__tile--flip {
+    animation: none;
+  }
+}

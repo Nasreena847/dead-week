@@ -3,7 +3,7 @@ import fc from 'fast-check';
 import { hashForPage, pageFromHash } from './hashRouting';
 import type { PageId } from '../types';
 
-const ALL_PAGES: PageId[] = ['grimoire', 'tombstones', 'cauldron'];
+const ALL_PAGES: PageId[] = ['grimoire', 'tombstones', 'cauldron', 'witching'];
 
 // Feature: cauldron-page, Property 1: Hash-to-page mapping is total and exact
 // **Validates: Requirements 1.3, 1.4**
@@ -11,6 +11,7 @@ describe('hash routing property', () => {
   it('maps the two known hashes exactly and every other string to grimoire', () => {
     expect(pageFromHash('#/cauldron')).toBe('cauldron');
     expect(pageFromHash('#/tombstones')).toBe('tombstones');
+    expect(pageFromHash('#/witching')).toBe('witching');
     for (const h of ['', '#', '#/x']) expect(pageFromHash(h)).toBe('grimoire');
 
     fc.assert(
@@ -18,7 +19,13 @@ describe('hash routing property', () => {
         fc.oneof(fc.string(), fc.string().map((s) => `#/${s}`), fc.string().map((s) => `#${s}`)),
         (hash) => {
           const expected =
-            hash === '#/cauldron' ? 'cauldron' : hash === '#/tombstones' ? 'tombstones' : 'grimoire';
+            hash === '#/cauldron'
+              ? 'cauldron'
+              : hash === '#/tombstones'
+                ? 'tombstones'
+                : hash === '#/witching'
+                  ? 'witching'
+                  : 'grimoire';
           expect(pageFromHash(hash)).toBe(expected);
         },
       ),

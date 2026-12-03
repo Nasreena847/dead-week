@@ -1,0 +1,170 @@
+/* Survival Alchemist widget. Tokens only. */
+.survival-alchemist {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-panel-lg);
+  background: var(--color-panel);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+}
+.survival-alchemist__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.survival-alchemist__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: var(--color-accent-orange);
+}
+.survival-alchemist__kicker {
+  color: var(--color-text-muted);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-spacing);
+}
+.survival-alchemist__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.survival-alchemist__field-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+.survival-alchemist__label {
+  color: var(--color-text);
+  font-weight: var(--label-weight);
+}
+.survival-alchemist__value {
+  color: var(--color-accent-orange);
+  font-weight: var(--label-weight);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Range input: 44px hit area, thin visible track. */
+.survival-alchemist__range {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-height: var(--touch-target, 44px);
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.survival-alchemist__range::-webkit-slider-runnable-track {
+  height: var(--space-1);
+  border-radius: var(--radius-sm);
+  background: var(--color-border);
+}
+.survival-alchemist__range::-moz-range-track {
+  height: var(--space-1);
+  border-radius: var(--radius-sm);
+  background: var(--color-border);
+}
+.survival-alchemist__range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: var(--space-3);
+  height: var(--space-3);
+  margin-top: calc(var(--space-1) / 2 - var(--space-3) / 2);
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-accent-orange);
+  box-shadow: var(--shadow-glow-orange);
+}
+.survival-alchemist__range::-moz-range-thumb {
+  width: var(--space-3);
+  height: var(--space-3);
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-accent-orange);
+  box-shadow: var(--shadow-glow-orange);
+}
+.survival-alchemist__range:focus-visible {
+  outline: 2px solid var(--color-accent-orange);
+  outline-offset: 2px;
+}
+
+.survival-alchemist__ticks {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-muted);
+  font-size: var(--label-size);
+}
+.survival-alchemist__ticks li {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.survival-alchemist__ticks li:first-child {
+  text-align: left;
+}
+.survival-alchemist__ticks li:last-child {
+  text-align: right;
+}
+
+.survival-alchemist__potion {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-panel);
+  background: var(--color-panel-raised);
+}
+.survival-alchemist__potion-label {
+  color: var(--color-text-muted);
+}
+.survival-alchemist__potion-count {
+  color: var(--color-accent-orange);
+  font-weight: var(--label-weight);
+  font-variant-numeric: tabular-nums;
+}
+
+.survival-alchemist__sanity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+.survival-alchemist__sanity-label {
+  color: var(--color-text-muted);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-spacing);
+  text-transform: uppercase;
+}
+.survival-alchemist__badge {
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-panel);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-spacing);
+}
+.survival-alchemist__badge--stable {
+  color: var(--status-exorcised);
+}
+.survival-alchemist__badge--fraying {
+  color: var(--status-urgent);
+}
+.survival-alchemist__badge--breakdown {
+  color: var(--status-critical);
+  box-shadow: var(--shadow-glow-critical);
+}

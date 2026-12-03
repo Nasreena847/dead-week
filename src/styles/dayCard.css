@@ -1,0 +1,130 @@
+.day-card {
+  position: relative;
+  flex: 0 0 auto;
+  width: 152px;
+  min-height: var(--touch-target);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-1);
+  box-sizing: border-box;
+  background: var(--color-panel-raised);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-panel);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  text-align: center;
+  scroll-snap-align: start;
+}
+
+.day-card:focus-visible {
+  outline: 2px solid var(--color-accent-orange);
+  outline-offset: 2px;
+}
+
+.day-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-self: stretch;
+  font-size: var(--label-size);
+  letter-spacing: var(--label-spacing);
+  font-weight: var(--label-weight);
+  text-transform: uppercase;
+}
+
+.day-card__weekday {
+  color: var(--color-text-muted);
+}
+
+.day-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border-radius: 50%;
+  background: var(--color-purple-soft);
+  border: 1px solid var(--color-border);
+  color: var(--status-pending);
+}
+
+.day-card__phase {
+  font-size: var(--label-size);
+  color: var(--color-text-muted);
+}
+
+.day-card__title {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.day-card__exam-label,
+.day-card__ordinal {
+  font-size: var(--label-size);
+  letter-spacing: var(--label-spacing);
+  font-weight: var(--label-weight);
+  text-transform: uppercase;
+  color: var(--color-accent-orange);
+}
+
+.day-card__ordinal {
+  color: var(--color-text-muted);
+}
+
+.day-card__pill {
+  margin-top: auto;
+  max-width: 100%;
+  padding: 4px var(--space-1);
+  border-radius: 999px;
+  background: var(--color-bg-deep);
+  border: 1px solid var(--color-border-subtle);
+  font-size: var(--label-size);
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+/* Today: orange outline and NOW badge */
+.day-card--now {
+  border-color: var(--color-accent-orange);
+  box-shadow: var(--shadow-glow-orange);
+}
+
+.day-card__now-badge {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px var(--space-1);
+  border-radius: 999px;
+  background: var(--color-accent-orange);
+  color: var(--color-on-primary);
+  font-size: var(--label-size);
+  font-weight: 700;
+  letter-spacing: var(--label-spacing);
+}
+
+.day-card--exam .day-card__icon {
+  color: var(--color-accent-orange);
+  background: var(--color-orange-soft);
+}
+
+/* Exam within 48h: red edge */
+.day-card--urgent {
+  border-left: 4px solid var(--status-critical);
+  box-shadow: var(--shadow-glow-critical);
+}
+
+.day-card--urgent .day-card__icon {
+  color: var(--status-critical);
+}
+
+.day-card--final .day-card__icon {
+  color: var(--status-urgent);
+}
+
+.day-card--now.day-card--urgent {
+  box-shadow: var(--shadow-glow-orange), var(--shadow-glow-critical);
+}

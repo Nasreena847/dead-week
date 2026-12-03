@@ -79,6 +79,26 @@ describe('App page switching', () => {
     expect(scrollSpy).not.toHaveBeenCalled();
   });
 
+  it('Witching Hour nav opens the page, sets the hash and focuses the h1', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await skipIntro(user);
+    await user.click(screen.getAllByRole('button', { name: 'Witching Hour' })[0]);
+    expect(screen.getByRole('heading', { level: 1, name: 'Witching Hour' })).toBeTruthy();
+    expect(window.location.hash).toBe('#/witching');
+    expect(document.activeElement?.id).toBe('witching-page-title');
+    expect(scrollSpy).not.toHaveBeenCalled();
+  });
+
+  it('loading with #/witching opens the Witching Hour page directly', async () => {
+    window.location.hash = '#/witching';
+    const user = userEvent.setup();
+    render(<App />);
+    await skipIntro(user);
+    expect(document.getElementById('witching-page-title')).not.toBeNull();
+    expect(screen.queryByRole('heading', { name: 'Haunted Cauldron' })).toBeNull();
+  });
+
   it('closes the burger drawer after navigating from it', async () => {
     const user = userEvent.setup();
     render(<App />);
