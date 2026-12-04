@@ -1,0 +1,133 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create the Coven data, state, storage and helper modules": [
+      {
+        "executionId": "f11007ef-e08a-4cbf-a502-7f80b1755bac",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796311664864
+      },
+      {
+        "executionId": "f11007ef-e08a-4cbf-a502-7f80b1755bac",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796311675235
+      },
+      {
+        "executionId": "f11007ef-e08a-4cbf-a502-7f80b1755bac",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796311836293
+      }
+    ],
+    "2.1 Create the presentational components and their CSS": [
+      {
+        "executionId": "f11007ef-e08a-4cbf-a502-7f80b1755bac",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796311664923
+      },
+      {
+        "executionId": "f11007ef-e08a-4cbf-a502-7f80b1755bac",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796311853252
+      },
+      {
+        "executionId": "f11007ef-e08a-4cbf-a502-7f80b1755bac",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796312433759
+      }
+    ],
+    "2.2 Create `CovenHubPage` with state, hooks and live region": [
+      {
+        "executionId": "f11007ef-e08a-4cbf-a502-7f80b1755bac",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796311665025
+      },
+      {
+        "executionId": "f11007ef-e08a-4cbf-a502-7f80b1755bac",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796312454089
+      },
+      {
+        "executionId": "f11007ef-e08a-4cbf-a502-7f80b1755bac",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796312621010
+      }
+    ],
+    "3.1 Add the `coven` page to types, routing, Sidebar, AppShell and App": [
+      {
+        "executionId": "f11007ef-e08a-4cbf-a502-7f80b1755bac",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796311665166
+      },
+      {
+        "executionId": "f11007ef-e08a-4cbf-a502-7f80b1755bac",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796312642761
+      },
+      {
+        "executionId": "f11007ef-e08a-4cbf-a502-7f80b1755bac",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796381205503
+      }
+    ],
+    "3.2 Update existing tests that assert the old behavior": [
+      {
+        "executionId": "f11007ef-e08a-4cbf-a502-7f80b1755bac",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796311665272
+      },
+      {
+        "executionId": "f11007ef-e08a-4cbf-a502-7f80b1755bac",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796381215119
+      },
+      {
+        "executionId": "f11007ef-e08a-4cbf-a502-7f80b1755bac",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796381321560
+      }
+    ],
+    "4. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "f11007ef-e08a-4cbf-a502-7f80b1755bac",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796311665515
+      },
+      {
+        "executionId": "f11007ef-e08a-4cbf-a502-7f80b1755bac",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796381331568
+      },
+      {
+        "executionId": "b62526da-b96b-4855-b3d0-21c6f5d72680",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796387935673
+      },
+      {
+        "executionId": "b62526da-b96b-4855-b3d0-21c6f5d72680",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796388145207
+      }
+    ],
+    "1. Pure modules and mock data": [
+      {
+        "executionId": "f11007ef-e08a-4cbf-a502-7f80b1755bac",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796311837042
+      }
+    ],
+    "2. Coven page components": [
+      {
+        "executionId": "f11007ef-e08a-4cbf-a502-7f80b1755bac",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796312634975
+      }
+    ],
+    "3. Routing and navigation wiring": [
+      {
+        "executionId": "f11007ef-e08a-4cbf-a502-7f80b1755bac",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796381321608
+      }
+    ]
+  }
+}

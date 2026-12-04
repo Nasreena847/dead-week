@@ -8,7 +8,7 @@ export const NAV_ITEMS = [
   { id: 'tombstones', label: 'Tombstones', target: { page: 'tombstones' } },
   { id: 'cauldron', label: 'Haunted Cauldron', target: { page: 'cauldron' } },
   { id: 'witching', label: 'Witching Hour', target: { page: 'witching' } },
-  { id: 'coven', label: 'Coven Study Hub', target: { page: 'grimoire', sectionId: 'coven' } },
+  { id: 'coven', label: 'Coven Study Hub', target: { page: 'coven' } },
 ] as const satisfies readonly { id: string; label: string; target: NavTarget }[];
 
 export type SectionId = (typeof NAV_ITEMS)[number]['id'];

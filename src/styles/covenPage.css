@@ -1,0 +1,217 @@
+/* Coven Study Hub: shared page pieces (sections, buttons, chips, live region). */
+.coven-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  min-width: 0;
+  color: var(--color-text);
+  font-family: var(--font-ui);
+}
+
+.app-shell__content>.coven-page {
+  grid-column: 1 / -1;
+}
+
+.coven-page>* {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Spectral presence row: ghost list beside the Casper + leaderboard column */
+.coven-presence {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.coven-presence__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  .coven-presence {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+  }
+}
+
+.coven-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.coven-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
+}
+
+.coven-eyebrow {
+  margin: 0 0 4px;
+  color: var(--color-accent-orange);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-spacing);
+}
+
+.coven-section__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 4vw, 1.9rem);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--color-text);
+}
+
+.coven-section__hint {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  text-align: right;
+}
+
+.coven-hint-chip {
+  margin: 0;
+  padding: 6px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-purple-soft);
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.coven-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent-orange);
+  box-shadow: var(--shadow-glow-orange);
+}
+
+.coven-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--color-accent-orange);
+  border-radius: 999px;
+  background: var(--color-orange-soft);
+  color: var(--color-text);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-spacing);
+}
+
+.coven-chip--muted {
+  border-color: var(--color-border);
+  background: var(--color-purple-soft);
+  color: var(--color-text-muted);
+}
+
+.coven-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-purple-soft);
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+.coven-tag--timer {
+  border-color: var(--color-accent-orange);
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Buttons: native, 44px tap target, visible focus outline */
+.coven-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+
+.coven-btn--primary {
+  background: var(--color-accent-orange);
+  color: var(--color-on-primary);
+}
+
+.coven-btn--primary:hover {
+  background: var(--color-accent-orange-hover);
+  box-shadow: var(--shadow-glow-orange);
+}
+
+.coven-btn--ghost {
+  background: transparent;
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.coven-btn--ghost:hover:not(:disabled) {
+  border-color: var(--color-accent-orange);
+}
+
+.coven-btn:disabled {
+  cursor: default;
+  color: var(--color-text-muted);
+}
+
+.coven-btn:focus-visible,
+.coven-pill--button:focus-visible,
+#coven-page-title:focus-visible {
+  outline: 2px solid var(--color-accent-orange);
+  outline-offset: 3px;
+}
+
+/* Single polite live region; visually hidden */
+.coven__live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .coven-btn,
+  .coven-pill--button,
+  .room-card,
+  .trance-card__progress,
+  .coven-board__fill {
+    transition: none;
+    animation: none;
+  }
+}
+
+.coven--static .coven-btn,
+.coven--static .coven-pill--button,
+.coven--static .room-card,
+.coven--static .trance-card__progress,
+.coven--static .coven-board__fill {
+  transition: none;
+  animation: none;
+}

@@ -5,6 +5,7 @@ const HASH_TO_PAGE = new Map<string, PageId>([
   ['#/tombstones', 'tombstones'],
   ['#/cauldron', 'cauldron'],
   ['#/witching', 'witching'],
+  ['#/coven', 'coven'],
 ]);
 
 /** Any unrecognized hash (including '') resolves to the Grimoire page. */
@@ -17,5 +18,6 @@ export function hashForPage(page: PageId): string {
   if (page === 'tombstones') return '#/tombstones';
   if (page === 'cauldron') return '#/cauldron';
   if (page === 'witching') return '#/witching';
+  if (page === 'coven') return '#/coven';
   return '';
 }

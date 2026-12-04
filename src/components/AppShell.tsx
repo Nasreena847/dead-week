@@ -12,6 +12,7 @@ import { NAV_ITEMS, Sidebar, type SectionId } from './Sidebar';
 import { TombstonesPage } from './TombstonesPage';
 import CauldronPage from './CauldronPage';
 import { WitchingPage } from './WitchingPage';
+import { CovenHubPage } from './CovenHubPage';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { xpForStudyAction } from '../utils/gameStore';
 import { SidebarDrawer } from './SidebarDrawer';
@@ -50,7 +51,9 @@ export interface AppShellProps {
   xp: number;
   brewsDrunk: number;
   onBrew(request: BrewRequest): BrewResult;
-  onToast(message: string): void;
+  onToast(message: string, kind?: 'info' | 'success' | 'error'): void;
+  /** Grants XP through the game store (Coven trance bonus). */
+  onAddXp(amount: number): void;
   feats: Feat[];
   pomodoro: HeroCardProps['pomodoro'];
 
@@ -90,14 +93,6 @@ interface PopupState extends XpGain {
   top: number;
 }
 
-/** scrollIntoView is missing in jsdom, so guard the call. */
-function scrollToSection(id: string, smooth: boolean): void {
-  const el = document.getElementById(id);
-  if (el && typeof el.scrollIntoView === 'function') {
-    el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
-  }
-}
-
 /**
  * Page layout after the Intro: sidebar (permanent at 1024px+, drawer below),
  * sticky top bar, main column plus right column, drawers, toasts and XP pop-up.
@@ -116,8 +111,6 @@ export function AppShell(props: AppShellProps) {
     onAddTopic,
   } = props;
 
-  const [lastGrimoireSection, setLastGrimoireSection] = useState<SectionId>('grimoire');
-  const [pendingScroll, setPendingScroll] = useState<{ id: SectionId } | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [addOpen, setAddOpen] = useState(false);
   const [popup, setPopup] = useState<PopupState | null>(null);
@@ -128,11 +121,6 @@ export function AppShell(props: AppShellProps) {
   const lastControlRef = useRef<Element | null>(null);
   const lastGainIdRef = useRef<number | null>(xpGain?.id ?? null);
 
-  const reducedMotionSmooth =
-    typeof window !== 'undefined' &&
-    typeof window.matchMedia === 'function' &&
-    !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   const { page, onNavigatePage } = props;
   const prefersReducedMotion = usePrefersReducedMotion();
   const activeSection: SectionId =
@@ -142,28 +130,18 @@ export function AppShell(props: AppShellProps) {
         ? 'cauldron'
         : page === 'witching'
           ? 'witching'
-          : lastGrimoireSection;
+          : page === 'coven'
+            ? 'coven'
+            : 'grimoire';
 
   const handleNavigate = useCallback(
     (id: SectionId) => {
       const target = NAV_ITEMS.find((n) => n.id === id)?.target;
       if (!target) return;
       onNavigatePage(target.page);
-      if (target.page === 'grimoire') {
-        setLastGrimoireSection(id);
-        // The Grimoire content may not be mounted yet; scroll in an effect below.
-        setPendingScroll({ id });
-      }
     },
     [onNavigatePage],
   );
-
-  // Scroll once the Grimoire content is mounted. A fresh object per click replays the scroll.
-  useEffect(() => {
-    if (!pendingScroll || page !== 'grimoire') return;
-    scrollToSection(pendingScroll.id, reducedMotionSmooth);
-    setPendingScroll(null);
-  }, [pendingScroll, page, reducedMotionSmooth]);
 
   // N opens the Add Subject drawer unless typing or a dialog is open.
   useEffect(() => {
@@ -250,6 +228,14 @@ export function AppShell(props: AppShellProps) {
                 onBrew={props.onBrew}
                 onReturn={() => onNavigatePage('grimoire')}
                 onToast={props.onToast}
+              />
+            ) : page === 'coven' ? (
+              <CovenHubPage
+                xp={props.xp}
+                onAddXp={props.onAddXp}
+                onToast={props.onToast}
+                reducedMotion={prefersReducedMotion}
+                now={now}
               />
             ) : page === 'witching' ? (
               <WitchingPage

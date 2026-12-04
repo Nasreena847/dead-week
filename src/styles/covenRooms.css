@@ -1,0 +1,111 @@
+/* Haunted study rooms grid: 4 columns >=1024px, 2 columns >=600px, 1 below. */
+.coven-rooms {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 600px) {
+  .coven-rooms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .coven-rooms {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.room-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-panel);
+  background: var(--color-panel);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.room-card:hover,
+.room-card--joined {
+  border-color: var(--color-accent-orange);
+}
+
+.room-card--joined {
+  box-shadow: var(--shadow-glow-orange);
+}
+
+.room-card__banner {
+  position: relative;
+  height: 110px;
+}
+
+.room-banner {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.room-card__badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(5, 3, 15, 0.8);
+  color: var(--color-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.room-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  min-width: 0;
+}
+
+.room-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+}
+
+.room-card__desc {
+  margin: 0;
+  flex: 1;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.room-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.room-card__status {
+  margin: 0;
+  color: var(--status-exorcised);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.room-card .coven-btn {
+  width: 100%;
+}

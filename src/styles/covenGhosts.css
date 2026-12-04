@@ -1,0 +1,142 @@
+/* Live ghosts list and Casper host card. Stacks naturally below 900px. */
+.ghost-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ghost-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: var(--space-1) var(--space-2);
+  align-items: center;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-panel);
+  background: var(--color-panel);
+  min-width: 0;
+}
+
+.ghost-row__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-glow-purple);
+}
+
+.ghost-row__avatar svg {
+  width: 26px;
+  height: 26px;
+}
+
+.ghost-row__info {
+  min-width: 0;
+}
+
+.ghost-row__top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+/* Long names are cut with an ellipsis */
+.ghost-row__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.ghost-row__badge {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--color-orange-soft);
+  border: 1px solid var(--color-accent-orange);
+  color: var(--color-text);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ghost-row__activity {
+  margin: 2px 0 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.ghost-row__btn {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+@media (min-width: 600px) {
+  .ghost-row {
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+  }
+
+  .ghost-row__btn {
+    grid-column: auto;
+    width: auto;
+  }
+}
+
+.casper-host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--color-ward-border);
+  border-radius: var(--radius-panel);
+  background: linear-gradient(135deg, var(--coven-purple-gradient-start), var(--coven-purple-gradient-end));
+  min-width: 0;
+}
+
+.casper-host__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.casper-host__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-ward-fill);
+  box-shadow: var(--shadow-glow-purple);
+}
+
+.casper-host__label {
+  color: var(--color-text-muted);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-spacing);
+}
+
+.casper-host__quote {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.casper-host__message {
+  margin: 0;
+  color: var(--color-accent-orange);
+  font-size: 0.9rem;
+}

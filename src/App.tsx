@@ -23,6 +23,7 @@ const PAGE_HEADING_IDS: Record<PageId, string> = {
   tombstones: 'tombstones-page-title',
   cauldron: 'cauldron-page-title',
   witching: 'witching-page-title',
+  coven: 'coven-page-title',
 };
 
 export default function App() {
@@ -153,7 +154,8 @@ export default function App() {
         xp={game.state.xp}
         brewsDrunk={game.state.brewsDrunk}
         onBrew={game.brewPotion}
-        onToast={(message) => showToast(message, 'info')}
+        onToast={(message, kind) => showToast(message, kind ?? 'info')}
+        onAddXp={game.addXp}
         feats={game.feats}
         pomodoro={pomodoro}
         onAddSubject={handleAddSubject}

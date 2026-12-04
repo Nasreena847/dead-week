@@ -1,0 +1,170 @@
+/* Coven hero card and the nested trance card. Stacked below 900px. */
+.coven-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel-lg);
+  background: linear-gradient(135deg, var(--coven-purple-gradient-start), var(--coven-purple-gradient-end));
+  box-shadow: var(--shadow-card);
+}
+
+@media (min-width: 900px) {
+  .coven-hero {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: center;
+    padding: var(--space-4);
+  }
+}
+
+.coven-hero__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.coven-hero__chips,
+.coven-hero__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.coven-hero__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 7vw, 3.25rem);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1.05;
+  color: var(--color-text);
+  text-shadow: var(--shadow-glow-purple);
+  overflow-wrap: anywhere;
+}
+
+.coven-hero__lead {
+  margin: 0;
+  max-width: 52ch;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+}
+
+.coven-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: rgba(11, 7, 32, 0.6);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  max-width: 100%;
+}
+
+.coven-pill--button {
+  cursor: pointer;
+}
+
+.coven-pill--button[aria-pressed='true'] {
+  border-color: var(--color-accent-orange);
+  box-shadow: var(--shadow-glow-orange);
+}
+
+.coven-pill--karma {
+  border-color: var(--color-ward-border);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Trance card */
+.trance-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border: 1px solid var(--color-ward-border);
+  border-radius: var(--radius-panel);
+  background: rgba(5, 3, 15, 0.7);
+  text-align: center;
+  min-width: 0;
+}
+
+.trance-card__eyebrow {
+  margin: 0;
+  color: var(--color-accent-orange);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-spacing);
+}
+
+.trance-card__ring {
+  position: relative;
+  width: min(180px, 60vw);
+  aspect-ratio: 1;
+}
+
+.trance-card__svg {
+  width: 100%;
+  height: 100%;
+}
+
+.trance-card__track,
+.trance-card__progress {
+  fill: none;
+  stroke-width: 8;
+}
+
+.trance-card__track {
+  stroke: var(--color-border);
+}
+
+.trance-card__progress {
+  stroke: var(--color-accent-orange);
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px rgba(255, 122, 26, 0.7));
+  transition: stroke-dasharray 0.4s linear;
+}
+
+.trance-card__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.trance-card__time {
+  font-size: clamp(1.6rem, 6vw, 2.25rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+
+.trance-card__focus {
+  color: var(--color-text-muted);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-spacing);
+}
+
+.trance-card__room {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: 0.05em;
+  overflow-wrap: anywhere;
+}
+
+.trance-card__ghosts {
+  margin: 0 0 var(--space-1);
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.trance-card .coven-btn {
+  width: 100%;
+}

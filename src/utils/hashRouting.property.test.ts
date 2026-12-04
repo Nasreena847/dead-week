@@ -3,7 +3,7 @@ import fc from 'fast-check';
 import { hashForPage, pageFromHash } from './hashRouting';
 import type { PageId } from '../types';
 
-const ALL_PAGES: PageId[] = ['grimoire', 'tombstones', 'cauldron', 'witching'];
+const ALL_PAGES: PageId[] = ['grimoire', 'tombstones', 'cauldron', 'witching', 'coven'];
 
 // Feature: cauldron-page, Property 1: Hash-to-page mapping is total and exact
 // **Validates: Requirements 1.3, 1.4**
@@ -12,6 +12,7 @@ describe('hash routing property', () => {
     expect(pageFromHash('#/cauldron')).toBe('cauldron');
     expect(pageFromHash('#/tombstones')).toBe('tombstones');
     expect(pageFromHash('#/witching')).toBe('witching');
+    expect(pageFromHash('#/coven')).toBe('coven');
     for (const h of ['', '#', '#/x']) expect(pageFromHash(h)).toBe('grimoire');
 
     fc.assert(
@@ -25,7 +26,9 @@ describe('hash routing property', () => {
                 ? 'tombstones'
                 : hash === '#/witching'
                   ? 'witching'
-                  : 'grimoire';
+                  : hash === '#/coven'
+                    ? 'coven'
+                    : 'grimoire';
           expect(pageFromHash(hash)).toBe(expected);
         },
       ),

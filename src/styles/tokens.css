@@ -107,6 +107,10 @@
    /* countdown panel gradient start */
    --color-ward-border: rgba(160, 120, 255, 0.7);
    --color-ward-fill: rgba(90, 50, 170, 0.35);
+   /* Coven Study Hub page */
+   --coven-purple-gradient-start: #2a1450;
+   --coven-purple-gradient-end: #0f0a1c;
+   --coven-room-min: 240px;
    /* Layout */
    --max-width-app: 1100px;
    --touch-target: 44px;
