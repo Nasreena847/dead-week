@@ -1,75 +1,50 @@
-# React + TypeScript + Vite
+# Dead Week: Finals Grimoire
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A spooky, game-like study planner for finals week. Track your subjects and exam dates, level up as you study, and survive Dead Week.
 
-Currently, two official plugins are available:
+Runs entirely in the browser. There is no backend, and all data is saved in `localStorage`.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Pages
 
-## React Compiler
+- **Grimoire**: dashboard with your curse level, subjects, feats, rituals and XP.
+- **Tombstones**: the "Graveyard of Finals" with a card for every subject and exam.
+- **Haunted Cauldron**: an animated cauldron with a focus/break timer and potions you brew with XP.
+- **Witching Hour**: exam countdown, daily exam cards, workload panel, moon-phase strip and survival tips.
+- **Coven Study Hub**: study rooms, live ghosts, whispers, a Casper study buddy and a leaderboard.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+React 19, TypeScript, Vite, Vitest, Testing Library and fast-check (property-based tests).
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Getting started
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Requires [Node.js](https://nodejs.org/) 20 or newer.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+git clone https://github.com/Nasreena847/dead-week.git
+cd dead-week
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Then open the URL that Vite prints (usually http://localhost:5173).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Scripts
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the dev server |
+| `npm run build` | Type-check and build to `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm test` | Run the test suite once |
+| `npm run lint` | Run ESLint |
 
-```
+## Data and mock content
+
+Subjects, exam dates, XP and progress are real and stored in your browser (`dead-week:grimoire`, `dead-week:subjects`, `dead-week:coven`). Clearing site data resets the app.
+
+Some content is mock data for demonstration: other ghosts and leaderboard rows in the Coven Study Hub, study-room ghost counts, and the exam location, time and fun facts shown on Witching Hour cards. These are marked with `MOCK` comments in the source.
+
+## License
+
+[MIT](LICENSE)
