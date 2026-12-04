@@ -1,0 +1,46 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Fix sidebar layout on short and narrow viewports": [
+      {
+        "executionId": "d082110a-1206-4b89-88d1-af1cc1935878",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796389349511
+      },
+      {
+        "executionId": "d082110a-1206-4b89-88d1-af1cc1935878",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796389355143
+      },
+      {
+        "executionId": "d082110a-1206-4b89-88d1-af1cc1935878",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796389423289
+      }
+    ],
+    "2. Final checkpoint - tsc and Sidebar-related tests": [
+      {
+        "executionId": "d082110a-1206-4b89-88d1-af1cc1935878",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796389349569
+      },
+      {
+        "executionId": "d082110a-1206-4b89-88d1-af1cc1935878",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796389428109
+      },
+      {
+        "executionId": "d082110a-1206-4b89-88d1-af1cc1935878",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796389476107
+      }
+    ],
+    "1. Fix sidebar fit": [
+      {
+        "executionId": "d082110a-1206-4b89-88d1-af1cc1935878",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796389423340
+      }
+    ]
+  }
+}

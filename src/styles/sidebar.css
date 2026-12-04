@@ -12,8 +12,14 @@
   border-right: 1px solid var(--color-border-subtle);
   color: var(--color-text);
   font-family: var(--font-ui);
-  /* The sidebar itself never scrolls; only the nav (middle region) does, so the footer stays pinned. */
-  overflow: hidden;
+  /* The whole column is the single scroll container when content is taller than the viewport. */
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* No child may shrink, so the nav always renders at its full content height. */
+.sidebar>* {
+  flex-shrink: 0;
 }
 
 /* Logo and user card stay at the top at their natural size. */
@@ -86,11 +92,9 @@
   color: var(--color-text-muted);
 }
 
-/* Middle region: takes the leftover height and scrolls on short viewports. */
+/* Middle region: always its content height; the sidebar scrolls instead. */
 .sidebar>nav {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
+  flex: none;
   /* room for focus outlines that would otherwise be clipped */
   padding: 2px;
 }
@@ -265,6 +269,95 @@
 
   to {
     transform: translateX(0);
+  }
+}
+
+/* Compact layout: inside the drawer, and on short viewports. Keep both blocks identical. */
+.sidebar-drawer__panel .sidebar {
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-1);
+}
+
+.sidebar-drawer__panel .sidebar__logo-badge,
+.sidebar-drawer__panel .sidebar__avatar {
+  width: 36px;
+  height: 36px;
+  font-size: 1.1rem;
+}
+
+.sidebar-drawer__panel .sidebar__logo-title {
+  font-size: 1.25rem;
+}
+
+.sidebar-drawer__panel .sidebar__user {
+  align-items: center;
+  padding: var(--space-1);
+}
+
+.sidebar-drawer__panel .sidebar__user>* {
+  min-width: 0;
+}
+
+.sidebar-drawer__panel .sidebar__user-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-drawer__panel .sidebar__quote {
+  display: none;
+}
+
+.sidebar-drawer__panel .sidebar__footer {
+  gap: var(--space-1);
+}
+
+.sidebar-drawer__panel .sidebar__surge {
+  padding: 4px var(--space-1);
+}
+
+@media (max-height: 700px) {
+  .sidebar {
+    gap: var(--space-1);
+    padding: var(--space-2) var(--space-1);
+  }
+
+  .sidebar__logo-badge,
+  .sidebar__avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 1.1rem;
+  }
+
+  .sidebar__logo-title {
+    font-size: 1.25rem;
+  }
+
+  .sidebar__user {
+    align-items: center;
+    padding: var(--space-1);
+  }
+
+  .sidebar__user>* {
+    min-width: 0;
+  }
+
+  .sidebar__user-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sidebar__quote {
+    display: none;
+  }
+
+  .sidebar__footer {
+    gap: var(--space-1);
+  }
+
+  .sidebar__surge {
+    padding: 4px var(--space-1);
   }
 }
 

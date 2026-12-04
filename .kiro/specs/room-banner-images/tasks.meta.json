@@ -1,0 +1,39 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Show photo banners on room cards with SVG fallback": [
+      {
+        "executionId": "3cf90e8f-7ffc-4779-ac31-d528adfb5e68",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796389693504
+      },
+      {
+        "executionId": "3cf90e8f-7ffc-4779-ac31-d528adfb5e68",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796389697910
+      },
+      {
+        "executionId": "3cf90e8f-7ffc-4779-ac31-d528adfb5e68",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796389758823
+      }
+    ],
+    "2. Final checkpoint - tsc and Coven tests": [
+      {
+        "executionId": "3cf90e8f-7ffc-4779-ac31-d528adfb5e68",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796389693583
+      },
+      {
+        "executionId": "3cf90e8f-7ffc-4779-ac31-d528adfb5e68",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796389765324
+      },
+      {
+        "executionId": "3cf90e8f-7ffc-4779-ac31-d528adfb5e68",
+        "chatSessionId": "sess_72a950d7-7f5b-458b-8b49-4e1b3f3e28d9",
+        "timestamp": 1796389926379
+      }
+    ]
+  }
+}

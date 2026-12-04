@@ -1,7 +1,8 @@
+import { useState } from 'react';
 import type { RoomId } from '../utils/covenData';
 
-/** Decorative inline SVG scene for a room. No external images. */
-export function RoomBanner({ scene }: { scene: RoomId }) {
+/** Inline SVG scene for a room. Used as the fallback when the photo is missing. */
+function RoomBannerSvg({ scene }: { scene: RoomId }) {
   const gid = `coven-banner-${scene}`;
   return (
     <svg
@@ -58,6 +59,32 @@ export function RoomBanner({ scene }: { scene: RoomId }) {
         </g>
       )}
     </svg>
+  );
+}
+
+/** Inner image; keyed by scene so the failed state resets when the room changes. */
+function RoomBannerImage({ scene }: { scene: RoomId }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return <RoomBannerSvg scene={scene} />;
+  return (
+    <img
+      className="room-banner room-banner-img"
+      src={`${import.meta.env.BASE_URL}rooms/${scene}.jpg`}
+      alt=""
+      loading="lazy"
+      decoding="async"
+      onError={() => setFailed(true)}
+    />
+  );
+}
+
+/** Decorative photo banner for a room, with the SVG scene as fallback. */
+export function RoomBanner({ scene }: { scene: RoomId }) {
+  return (
+    <div className="room-banner-wrap" aria-hidden="true">
+      <RoomBannerImage key={scene} scene={scene} />
+      <div className="room-banner-overlay" />
+    </div>
   );
 }
 
